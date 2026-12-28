@@ -5,7 +5,7 @@ import { getAdminClient } from '@/db'
 import { createUploadSchema } from '@/lib/validation'
 import { buildStorageKey, generateUploadUrl, getBucketName } from '@/lib/storage'
 import { logAuditEvent } from '@/lib/audit'
-import { getPlan, VERIFIED_DOWNLOADS_ALLOWED_EXTENSIONS, isAllowedInVerifiedDownloads, isVerifiedDownloadsFolder } from '@/lib/config'
+import { getWorkspaceStorageLimit, VERIFIED_DOWNLOADS_ALLOWED_EXTENSIONS, isAllowedInVerifiedDownloads, isVerifiedDownloadsFolder } from '@/lib/config'
 import { resolveUniqueName } from '@/lib/verified-rename'
 import { z } from 'zod'
 
@@ -73,18 +73,18 @@ export async function POST(req: NextRequest) {
         // Check storage limits
         const { data: ws, error: wsErr } = await db
             .from('workspaces')
-            .select('plan_id, storage_used_bytes')
+            .select('plan_id, storage_limit_bytes, storage_used_bytes')
             .eq('id', workspace_id)
             .single()
 
         if (wsErr || !ws) throw new Error('Workspace not found')
 
-        const plan = getPlan(ws.plan_id)
-        if (plan.storageLimitBytes !== null && (ws.storage_used_bytes + size_bytes) > plan.storageLimitBytes) {
+        const storageLimit = getWorkspaceStorageLimit(ws)
+        if (storageLimit !== null && (Number(ws.storage_used_bytes) + size_bytes) > storageLimit) {
             logAuditEvent({
                 workspaceId: workspace_id, actorUserId: session.userId, actorName: actor?.name, actorEmail: actor?.email,
                 action: 'FILE_UPLOADED', result: 'denied',
-                metadata: { reason: 'storage_limit_exceeded', limit: plan.storageLimitBytes, attempted_size: size_bytes },
+                metadata: { reason: 'storage_limit_exceeded', limit: storageLimit, attempted_size: size_bytes },
                 request: req
             })
             return NextResponse.json({ error: 'Workspace storage limit exceeded' }, { status: 402 })

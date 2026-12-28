@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { getPlan } from '@/lib/config'
+import { getPlan, getWorkspaceStorageLimit } from '@/lib/config'
 import { formatBytes, ChevronIcon, UploadIcon } from '@/components/FileList'
 import { WorkspaceInfo } from '@/components/UploadModal'
 
@@ -13,6 +13,12 @@ function PlusIcon() {
             <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
         </svg>
     )
+}
+
+function storageLimitLabel(info: WorkspaceInfo): string {
+    const plan = getPlan(info.plan_id)
+    const limit = getWorkspaceStorageLimit(info)
+    return limit === null || limit === plan.storageLimitBytes ? plan.storageLimitLabel : formatBytes(limit)
 }
 
 interface VaultTopBarProps {
@@ -86,7 +92,7 @@ export default function VaultTopBar({
                         <div style={{ display: 'flex', justifyContent: 'flex-end', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                             <span style={{ fontWeight: 500 }}>
                                 <span className="hidden-mobile">
-                                    {formatBytes(workspaceInfo.storage_used_bytes, 2)} / {getPlan(workspaceInfo.plan_id).storageLimitLabel}
+                                    {formatBytes(workspaceInfo.storage_used_bytes, 2)} / {storageLimitLabel(workspaceInfo)}
                                 </span>
                                 {workspaceInfo.storage_limit_bytes ? ` (${((workspaceInfo.storage_used_bytes / workspaceInfo.storage_limit_bytes) * 100).toFixed(2)}%)` : ''}
                             </span>

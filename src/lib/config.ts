@@ -118,6 +118,18 @@ export function getPlan(planId: string): StoragePlan {
     return STORAGE_PLANS.find(p => p.id === planId) ?? STORAGE_PLANS[0]
 }
 
+/**
+ * Storage limit for a workspace in bytes, or null for no limit.
+ * Plans outside STORAGE_PLANS (such as agent plans) use the limit saved on the
+ * workspace row, instead of silently getting the Team plan's limit.
+ */
+export function getWorkspaceStorageLimit(ws: { plan_id: string; storage_limit_bytes?: number | string | null }): number | null {
+    const known = ws.plan_id === CANCELED_PLAN.id || STORAGE_PLANS.some(p => p.id === ws.plan_id)
+    const saved = Number(ws.storage_limit_bytes)
+    if (!known && saved > 0) return saved
+    return getPlan(ws.plan_id).storageLimitBytes
+}
+
 // ── Edition ──────────────────────────────────────────────────────
 
 /** True on the hosted commercial service. Server-side only. */
