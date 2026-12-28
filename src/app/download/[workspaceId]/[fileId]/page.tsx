@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { randomUUID } from 'crypto'
 import { getAdminClient } from '@/db'
-import { checkVerifiedDownload, generateVerifiedDownloadUrl } from '@/lib/verified-download'
+import { checkVerifiedDownload, generateVerifiedDownloadUrl, getDownloaderIp } from '@/lib/verified-download'
 import { getAuth0 } from '@/lib/auth0-client'
 
 const REASON_MESSAGES: Record<string, { title: string; body: string }> = {
@@ -67,15 +67,11 @@ export default async function VerifiedDownloadPage({
     const downloaderEmail = session.user.email as string
 
     // Resolve the real client IP from Vercel / Next.js forwarded headers
-    const reqHeaders = await headers()
-    const downloaderIp =
-        reqHeaders.get('x-forwarded-for')?.split(',')[0].trim() ??
-        reqHeaders.get('x-real-ip') ??
-        'unknown'
+    const downloaderIp = getDownloaderIp(await headers())
 
     const result = await checkVerifiedDownload(fileId, workspaceId, downloaderEmail, downloaderIp)
 
-    // Unique session ID for this download attempt — shared with the watermark & log
+    // Unique ID for this download attempt (the watermark route generates its own)
     const sessionId = randomUUID()
 
     // Determine whether this will be served by the watermark route.
@@ -108,15 +104,14 @@ export default async function VerifiedDownloadPage({
     }
 
     if (willWatermark) {
-        const watermarkUrl = new URL('/api/vault/verified/watermarked-download', 'http://localhost')
-        watermarkUrl.searchParams.set('workspace_id', workspaceId)
-        watermarkUrl.searchParams.set('object_id', fileId)
-        watermarkUrl.searchParams.set('download_token', downloadToken)
-        watermarkUrl.searchParams.set('email', downloaderEmail)
-        watermarkUrl.searchParams.set('ip', downloaderIp)
-        watermarkUrl.searchParams.set('session_id', sessionId)
-        watermarkUrl.searchParams.set('workspace_name', result.workspaceName)
-        redirect(`/api/vault/verified/watermarked-download?${watermarkUrl.searchParams.toString()}`)
+        // Identity and IP are deliberately not passed along: the route reads them
+        // from the session and request headers so they cannot be forged.
+        const watermarkParams = new URLSearchParams({
+            workspace_id: workspaceId,
+            object_id: fileId,
+            download_token: downloadToken,
+        })
+        redirect(`/api/vault/verified/watermarked-download?${watermarkParams.toString()}`)
     }
 
     // Non-watermarked (or non-PDF) — direct presigned redirect as before

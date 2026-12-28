@@ -114,6 +114,17 @@ export async function checkVerifiedDownload(
 }
 
 /**
+ * Client IP as reported by the hosting proxy. Never accept this from the query string.
+ */
+export function getDownloaderIp(headers: Headers): string {
+    return (
+        headers.get('x-forwarded-for')?.split(',')[0].trim() ||
+        headers.get('x-real-ip') ||
+        'unknown'
+    )
+}
+
+/**
  * Generate a short-lived presigned storage URL for a verified download.
  */
 export async function generateVerifiedDownloadUrl(storageKey: string, filename: string, mimeType: string): Promise<string> {

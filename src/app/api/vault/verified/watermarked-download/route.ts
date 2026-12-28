@@ -1,24 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getObjectBytes } from '@/lib/storage'
-import { checkVerifiedDownload } from '@/lib/verified-download'
+import { checkVerifiedDownload, getDownloaderIp } from '@/lib/verified-download'
+import { getAuth0 } from '@/lib/auth0-client'
 import { watermarkPdf } from '@/lib/pdf-watermark'
 import { getAdminClient } from '@/db'
-import { createHash } from 'crypto'
+import { createHash, randomUUID } from 'crypto'
 import { z } from 'zod'
 
 const querySchema = z.object({
     workspace_id: z.string().uuid(),
     object_id: z.string().uuid(),
     download_token: z.string().min(1),
-    email: z.string().email(),
-    ip: z.string(),
-    session_id: z.string().optional(),
 })
 
 /**
  * GET /api/vault/verified/watermarked-download
  *
  * Called by the verified download page when watermark=true and the file is a PDF.
+ * Requires a signed-in user: the email comes from the session and the IP from
+ * the request headers, never from the query string.
  * Re-checks all download rules, then fetches the PDF from storage, stamps a watermark
  * banner (email, timestamp, IP, filename, folder, session ID) on page 1, computes
  * a SHA-256 checksum of the watermarked PDF, logs everything, and streams the
@@ -26,13 +26,31 @@ const querySchema = z.object({
  */
 export async function GET(req: NextRequest) {
     try {
+        const session = await getAuth0().getSession(req)
+        const email = session?.user?.email as string | undefined
+        if (!email) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+        }
+
         const params = querySchema.parse(Object.fromEntries(req.nextUrl.searchParams))
-        const { workspace_id, object_id, download_token, email, ip, session_id } = params
+        const { workspace_id, object_id, download_token } = params
+        const ip = getDownloaderIp(req.headers)
+        const sessionId = randomUUID()
+        const db = getAdminClient()
 
         // Re-enforce all download rules (idempotent — prevents TOCTOU issues)
         const result = await checkVerifiedDownload(object_id, workspace_id, email, ip)
 
         if (!result.allowed) {
+            await db.from('verified_download_log').insert({
+                workspace_id,
+                object_id,
+                download_token,
+                downloader_email: email,
+                downloader_ip: ip,
+                result: result.reason,
+                session_id: sessionId,
+            })
             return NextResponse.json({ error: result.reason }, { status: 403 })
         }
 
@@ -54,17 +72,16 @@ export async function GET(req: NextRequest) {
         // Build watermark fields for the cover page
         const now = new Date()
         const timestamp = now.toISOString().replace('T', ' ').replace(/\.\d{3}Z$/, ' UTC')
-        const sessionLabel = session_id ?? download_token
 
         const watermarked = await watermarkPdf(pdfBytes, {
-            workspaceName: req.nextUrl.searchParams.get('workspace_name') ?? '—',
+            workspaceName: result.workspaceName,
             workspaceId: workspace_id,
             filename: result.filename,
             folderPath: result.folderPath,
             email,
             timestamp,
             ip,
-            sessionId: sessionLabel,
+            sessionId,
             fileChecksum: originalChecksumHex,
         })
 
@@ -72,7 +89,6 @@ export async function GET(req: NextRequest) {
         const checksumHex = createHash('sha256').update(watermarked).digest('hex')
 
         // Log the allowed (watermarked) download
-        const db = getAdminClient()
         await db.from('verified_download_log').insert({
             workspace_id,
             object_id,
@@ -82,7 +98,7 @@ export async function GET(req: NextRequest) {
             result: 'allowed',
             filename: result.filename,
             folder_path: result.folderPath,
-            session_id: session_id ?? null,
+            session_id: sessionId,
             watermarked_checksum: checksumHex,
             file_checksum: originalChecksumHex,
         })

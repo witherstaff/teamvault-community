@@ -94,8 +94,39 @@ export const STORAGE_PLANS: StoragePlan[] = [
     },
 ]
 
+/**
+ * Assigned by the Stripe webhook when a subscription ends. Kept out of
+ * STORAGE_PLANS so it can never be offered or assigned from a plan list.
+ *
+ * Uploads are blocked (0 bytes), but existing files stay readable. Recycle bin
+ * retention stays at 30 days on purpose: the cleanup job reads this value, and
+ * 0 would permanently delete the customer's recycle bin and old versions.
+ */
+export const CANCELED_PLAN: StoragePlan = {
+    id: 'canceled',
+    name: 'Canceled',
+    storageLimitBytes: 0,
+    storageLimitLabel: '0 GB',
+    priceMonthly: null,
+    priceLabel: 'Canceled',
+    verifiedDownloadsPerMonth: 0,
+    recycleBinRetentionDays: 30,
+}
+
 export function getPlan(planId: string): StoragePlan {
+    if (planId === CANCELED_PLAN.id) return CANCELED_PLAN
     return STORAGE_PLANS.find(p => p.id === planId) ?? STORAGE_PLANS[0]
+}
+
+// ── Edition ──────────────────────────────────────────────────────
+
+/** True on the hosted commercial service. Server-side only. */
+export function isCommercialMode(): boolean {
+    return (
+        process.env.NEXT_PUBLIC_COMMERCIAL_MODE === 'true' ||
+        process.env.COMMERCIAL_MODE === 'true' ||
+        Boolean(process.env.STRIPE_SECRET_KEY)
+    )
 }
 
 // ── App-wide Constants ───────────────────────────────────────────
