@@ -1,87 +1,90 @@
-'use client'
-
 import React from 'react'
+import { TrialButton } from './TrialButton'
+import { VaultWorkspacePreview } from './ProductPreview'
 
 interface LandingHeroProps {
-  user: any
-  onStartTrial?: () => void
   isCommercial?: boolean
 }
 
-export function LandingHero({ user, onStartTrial, isCommercial = true }: LandingHeroProps) {
+function CheckMark() {
   return (
-    <header className="landing-section">
-      <div className="landing-hero">
-        <div className="landing-hero-content">
-          <h1>
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path
+        fillRule="evenodd"
+        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+        clipRule="evenodd"
+      />
+    </svg>
+  )
+}
+
+export function LandingHero({ isCommercial = true }: LandingHeroProps) {
+  return (
+    <section className="tv-hero" aria-labelledby="hero-heading">
+      <div className="tv-container tv-hero-grid">
+        <div>
+          <span className="tv-eyebrow">
+            {isCommercial ? 'Flat-rate business file vault' : 'TeamVault Community Edition'}
+          </span>
+          <h1 id="hero-heading" className="tv-h1">
             {isCommercial
-              ? 'Secure file sharing without per-user pricing.'
-              : 'Secure, self-hosted file vault for teams.'}
+              ? 'Secure file distribution without per-user pricing.'
+              : 'Self-hosted business file distribution for unlimited users.'}
           </h1>
-          {isCommercial ? (
-            <p>
-              Unlimited users, controlled access, verified downloads, and complete audit history from $25/month.
-            </p>
-          ) : (
-            <div style={{ marginBottom: '2rem' }}>
-              <p style={{ marginBottom: '1rem' }}>
-                TeamVault Community is the source-available, self-hosted edition of TeamVault, with unlimited users, controlled access, verified downloads, and complete audit history.
-              </p>
-              <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
-                Prefer a fully managed service? TeamVault Cloud handles the hosting, infrastructure, updates, backups, and technical operations for you.
-              </p>
+          <p className="tv-lead">
+            {isCommercial
+              ? 'Built for organizations where a small team manages files and dozens or hundreds of employees, clients, contractors, and partners need controlled access. Pay for storage, not seats — starting at $25/month.'
+              : 'Source-available, self-hosted file management on your own S3-compatible storage. Control folder access, watermark PDFs, and audit every download with no per-user licensing.'}
+          </p>
+
+          <div className="tv-hero-actions">
+            <TrialButton
+              isCommercial={isCommercial}
+              label="Start 14-day free trial"
+              className="tv-btn tv-btn-primary tv-btn-lg"
+            />
+            {isCommercial ? (
+              <a href="#pricing" className="tv-btn tv-btn-secondary tv-btn-lg">
+                View pricing
+              </a>
+            ) : (
               <a
                 href="https://www.teamvault.cloud/"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.9375rem', fontWeight: 600, color: 'var(--accent)', textDecoration: 'none' }}
+                className="tv-btn tv-btn-secondary tv-btn-lg"
               >
-                Visit TeamVault Cloud →
+                Explore TeamVault Cloud
               </a>
-            </div>
-          )}
-          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-            {user ? (
-              <a href="/vault" className="btn btn-primary" style={{ padding: '0.875rem 1.5rem', fontSize: '1rem' }}>Enter Vault</a>
-            ) : isCommercial ? (
-              <button onClick={onStartTrial} className="btn btn-primary" style={{ padding: '0.875rem 1.5rem', fontSize: '1rem' }}>
-                Start your free trial. Secure your team for $25/month after trial.
-              </button>
-            ) : (
-              <a href="/auth/login?returnTo=/vault" className="btn btn-primary" style={{ padding: '0.875rem 1.5rem', fontSize: '1rem' }}>
-                Access Vault
-              </a>
-            )}
-            {isCommercial ? (
-              <a href="#pricing" className="btn btn-secondary" style={{ padding: '0.875rem 1.5rem', fontSize: '1rem' }}>View Pricing</a>
-            ) : (
-              <a href="#features" className="btn btn-secondary" style={{ padding: '0.875rem 1.5rem', fontSize: '1rem' }}>Explore Features</a>
             )}
           </div>
+
+          {isCommercial && (
+            <p className="tv-hero-note">
+              14-day free trial on Team ($25/mo), Pro ($99/mo), and Business ($199/mo). Cancel anytime before the trial ends.
+            </p>
+          )}
+
+          <ul className="tv-hero-facts">
+            <li>
+              <CheckMark />
+              <span>Unlimited users on every plan</span>
+            </li>
+            <li>
+              <CheckMark />
+              <span>Verified downloads &amp; PDF watermarking</span>
+            </li>
+            <li>
+              <CheckMark />
+              <span>Complete download audit trail</span>
+            </li>
+          </ul>
         </div>
 
-        <div className="landing-hero-login">
-          <h2 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', textAlign: 'center' }}>Access your Vault</h2>
-          <p className="text-muted text-center mb-4 text-sm">For existing teams and invited users</p>
-          {user ? (
-            <a
-              href="/vault"
-              className="btn btn-primary w-full"
-              style={{ display: 'flex', justifyContent: 'center', padding: '0.875rem 1rem', fontSize: '0.9375rem' }}
-            >
-              Go to Vault →
-            </a>
-          ) : (
-            <a
-              href="/auth/login?returnTo=/vault"
-              className="btn btn-primary w-full"
-              style={{ display: 'flex', justifyContent: 'center', padding: '0.875rem 1rem', fontSize: '0.9375rem' }}
-            >
-              Continue to Login
-            </a>
-          )}
+        <div>
+          <VaultWorkspacePreview />
         </div>
       </div>
-    </header>
+    </section>
   )
 }

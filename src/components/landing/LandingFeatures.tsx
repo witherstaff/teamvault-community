@@ -1,206 +1,166 @@
-'use client'
-
 import React from 'react'
+import Link from 'next/link'
+import {
+  VerifiedDownloadPreview,
+  FolderAccessPreview,
+  AuditLogPreview,
+  DesktopAndHistoryPreview,
+} from './ProductPreview'
 
 interface LandingFeaturesProps {
   isCommercial?: boolean
 }
 
+function BulletIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path
+        fillRule="evenodd"
+        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+        clipRule="evenodd"
+      />
+    </svg>
+  )
+}
+
 export function LandingFeatures({ isCommercial = true }: LandingFeaturesProps) {
   return (
-    <>
-      {/* Differentiators */}
-      <section id="features" className="landing-section landing-section-alt">
-        <div className="max-w-3xl text-center mb-12">
-          <h2>Secure team file sharing and controlled document access.</h2>
-          <p className="mt-4 text-secondary">
-            {isCommercial
-              ? 'Know who can access a file, who downloaded it, and when. Your employees, contractors, and clients can all collaborate without adding another seat charge.'
-              : 'Know who can access a file, who downloaded it, and when. Your employees, contractors, and clients can all collaborate with zero per-user seat limits.'}
-          </p>
-        </div>
-
-        <div className="landing-grid-3">
-          <div className="landing-card">
-            <div className="landing-card-icon">🔒</div>
-            <h3>Team-Based Vaults</h3>
-            <p>One unified vault per team. Centralized administrative control with strict, default-deny role-based permissions.</p>
-          </div>
-          <div className="landing-card">
-            <div className="landing-card-icon">💻</div>
-            <h3>TeamVault Drive</h3>
-            <p>Native desktop synchronization for <strong>Windows, macOS, and Linux</strong>. Background operations and local performance included.</p>
-          </div>
-          <div className="landing-card">
-            <div className="landing-card-icon">🛡️</div>
-            <h3>Verified Downloads</h3>
-            <p>Rule-based distribution with <strong>IP/Email restrictions</strong>, download quotas, and automated PDF watermarking.</p>
-          </div>
-          <div className="landing-card">
-            {isCommercial ? (
-              <>
-                <div className="landing-card-icon">💰</div>
-                <h3>Flat Pricing</h3>
-                <p>No per-user SaaS charges. No hidden fees or surprise bills. Simple, predictable storage tiers for unlimited users.</p>
-              </>
-            ) : (
-              <>
-                <div className="landing-card-icon">🚀</div>
-                <h3>Self-Hosted &amp; Independent</h3>
-                <p>Deploy on your own infrastructure. Connect any S3-compatible storage (Cloudflare R2, AWS, Wasabi, MinIO) with zero vendor lock-in.</p>
-              </>
-            )}
-          </div>
-          <div className="landing-card">
-            <div className="landing-card-icon">🧾</div>
-            <h3>Audit &amp; Accountability</h3>
-            <p>Comprehensive activity tracking. Every view, download, deletion, and permission change is permanently logged.</p>
-          </div>
-          <div className="landing-card">
-            <div className="landing-card-icon">⚙️</div>
-            <h3>Secure Session Delivery</h3>
-            <p>No public permanent URLs. Files are delivered exclusively via temporary access tokens that expire in 120 seconds.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Why TeamVault */}
-      <section className="landing-section">
-        <div className="max-w-3xl text-center mb-12">
-          <h2>Why TeamVault?</h2>
-          <p className="mt-4 text-secondary">
-            {isCommercial
-              ? 'Most business storage charges by seat. TeamVault charges for the workspace — one flat price, unlimited employees, contractors, clients, and partners.'
-              : 'Most business storage locks you into expensive per-user licenses. TeamVault Community runs on your own infrastructure with unlimited employees, contractors, clients, and partners.'}
-          </p>
-        </div>
-        <div style={{ maxWidth: '700px', width: '100%' }}>
-          <div className="landing-card">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9375rem' }}>
-              <thead>
-                <tr>
-                  <th style={{ textAlign: 'left', padding: '0.75rem 1rem', borderBottom: '1px solid var(--border)', color: 'var(--text-muted)', fontWeight: 600, width: '40%' }}></th>
-                  <th style={{ textAlign: 'center', padding: '0.75rem 1rem', borderBottom: '1px solid var(--border)', color: 'var(--error)', fontWeight: 600 }}>Seat-based storage</th>
-                  <th style={{ textAlign: 'center', padding: '0.75rem 1rem', borderBottom: '1px solid var(--border)', color: 'var(--success)', fontWeight: 600 }}>
-                    {isCommercial ? 'TeamVault' : 'TeamVault Community'}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td style={{ padding: '0.75rem 1rem', borderBottom: '1px solid var(--border)' }}>User model</td>
-                  <td style={{ textAlign: 'center', padding: '0.75rem 1rem', borderBottom: '1px solid var(--border)', color: 'var(--error)' }}>Rises with every user</td>
-                  <td style={{ textAlign: 'center', padding: '0.75rem 1rem', borderBottom: '1px solid var(--border)', color: 'var(--success)' }}>
-                    {isCommercial ? 'One workspace price' : 'Unlimited users'}
-                  </td>
-                </tr>
-                <tr>
-                  <td style={{ padding: '0.75rem 1rem', borderBottom: '1px solid var(--border)' }}>Add a collaborator</td>
-                  <td style={{ textAlign: 'center', padding: '0.75rem 1rem', borderBottom: '1px solid var(--border)', color: 'var(--error)' }}>Pay more</td>
-                  <td style={{ textAlign: 'center', padding: '0.75rem 1rem', borderBottom: '1px solid var(--border)', color: 'var(--success)' }}>
-                    {isCommercial ? 'No change' : 'Unlimited users'}
-                  </td>
-                </tr>
-                <tr>
-                  <td style={{ padding: '0.75rem 1rem' }}>20-person team</td>
-                  <td style={{ textAlign: 'center', padding: '0.75rem 1rem', color: 'var(--error)' }}>20× seat fee</td>
-                  <td style={{ textAlign: 'center', padding: '0.75rem 1rem', color: 'var(--success)', fontWeight: 700 }}>
-                    {isCommercial ? 'Still $25/month' : 'Unlimited users'}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* Comparison Section */}
-      <section className="landing-section landing-section-alt">
-        <div className="max-w-3xl text-center mb-12">
-          <h2>
-            {isCommercial
-              ? 'One workspace price. Unlimited users.'
-              : 'Self-hosted sovereignty. Unlimited users.'}
+    <section id="capabilities" className="tv-section" aria-labelledby="capabilities-heading">
+      <div className="tv-container">
+        <div className="tv-section-head">
+          <span className="tv-eyebrow">Product capabilities</span>
+          <h2 id="capabilities-heading" className="tv-h2">
+            Built for controlled distribution, not just file storage.
           </h2>
-          <p className="mt-4 text-secondary">
-            {isCommercial
-              ? 'Seat-based storage: price rises with every user. TeamVault: one workspace price, unlimited users.'
-              : 'Seat-based cloud storage locks you in. TeamVault Community gives your team full data ownership with unlimited users.'}
+          <p className="tv-lead">
+            Every workspace combines folder-level access control, verified external delivery, dynamic PDF watermarking, and a centralized audit log in one interface.
           </p>
         </div>
-        <div className="landing-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', maxWidth: '1000px', width: '100%' }}>
-          <div className="landing-card" style={{ borderLeft: '4px solid var(--error)' }}>
-            <h3 className="mb-4 text-error">The Old Way</h3>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <li style={{ display: 'flex', gap: '0.75rem', fontSize: '0.9375rem' }}>❌ Permanent, public links that never expire.</li>
-              <li style={{ display: 'flex', gap: '0.75rem', fontSize: '0.9375rem' }}>❌ Ex-employees retain access to synced folders.</li>
-              <li style={{ display: 'flex', gap: '0.75rem', fontSize: '0.9375rem' }}>❌ No visibility into who downloaded what and when.</li>
-              <li style={{ display: 'flex', gap: '0.75rem', fontSize: '0.9375rem' }}>❌ Files are easily leaked without any traceability.</li>
-            </ul>
-          </div>
-          <div className="landing-card" style={{ borderLeft: '4px solid var(--success)' }}>
-            <h3 className="mb-4 text-success"> The TeamVault Way</h3>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <li style={{ display: 'flex', gap: '0.75rem', fontSize: '0.9375rem' }}>✅ Temporary, 120-second access tokens only.</li>
-              <li style={{ display: 'flex', gap: '0.75rem', fontSize: '0.9375rem' }}>✅ Instant server-side revocation for all devices.</li>
-              <li style={{ display: 'flex', gap: '0.75rem', fontSize: '0.9375rem' }}>
-                {isCommercial
-                  ? '✅ Tamper-resistant audit history, with retention based on plan.'
-                  : '✅ Tamper-resistant audit history with full forensic logs.'}
-              </li>
-              <li style={{ display: 'flex', gap: '0.75rem', fontSize: '0.9375rem' }}>✅ Dynamic PDF watermarking with downloader info.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
 
-      {/* Target Audience */}
-      <section className="landing-section">
-        <div className="landing-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', maxWidth: '1000px', width: '100%', alignItems: 'center' }}>
-          <div>
-            <h2 className="mb-4">Built for teams that share sensitive files.</h2>
-            <p className="text-secondary mb-4">
-              {isCommercial
-                ? 'Your team changes. Your bill shouldn\'t. TeamVault charges for the workspace — not every seat.'
-                : 'Your team changes. Your control stays absolute. TeamVault provides complete vault security with unlimited collaborators.'}
-            </p>
-            <p className="text-secondary">Best for teams that regularly share sensitive files with employees, contractors, clients, or outside partners.</p>
+        <div className="tv-cap-list">
+          {/* 1. Verified Downloads & Dynamic PDF Watermarking */}
+          <div className="tv-cap-row">
+            <div className="tv-cap-copy">
+              <span className="tv-eyebrow">Verified Downloads</span>
+              <h3 className="tv-h2" style={{ fontSize: '1.5rem' }}>
+                Distribute sensitive PDFs with traceable watermarks and strict rules.
+              </h3>
+              <p className="tv-body">
+                When you share contracts, drawings, or client packets from the Verified Downloads folder, you define exactly who can download the file, how many times, and for how long.
+              </p>
+              <ul className="tv-cap-bullets">
+                <li>
+                  <BulletIcon />
+                  <span>Restrict access by recipient email allowlist, IP address allowlist, download count, and expiry window.</span>
+                </li>
+                <li>
+                  <BulletIcon />
+                  <span>Automatically prepend a cover page stamped with downloader email, IP, UTC timestamp, session ID, and SHA-256 fingerprint.</span>
+                </li>
+                <li>
+                  <BulletIcon />
+                  <span>Revoke any active distribution link in one click and verify document authenticity on the public <Link href="/verify" style={{ color: 'var(--tv-brand)', fontWeight: 500 }}>/verify</Link> page.</span>
+                </li>
+              </ul>
+            </div>
+            <div className="tv-cap-visual">
+              <VerifiedDownloadPreview />
+            </div>
           </div>
-          <div className="landing-card" style={{ background: 'var(--bg-subtle)' }}>
-            <h3 className="mb-4">Perfect for:</h3>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <li style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontWeight: 600 }}><span style={{ color: 'var(--success)' }}>✓</span> Development teams</span>
-                <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', paddingLeft: '1.75rem' }}>Give developers, QA, contractors, and customers secure access without per-user licensing.</span>
-              </li>
-              <li style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontWeight: 600 }}><span style={{ color: 'var(--success)' }}>✓</span> Digital Agencies</span>
-                <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', paddingLeft: '1.75rem' }}>
-                  {isCommercial
-                    ? 'Share files with every client without paying for every client login.'
-                    : 'Share files with every client with strict access control and complete visibility.'}
-                </span>
-              </li>
-              <li style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontWeight: 600 }}><span style={{ color: 'var(--success)' }}>✓</span> Startups &amp; Fundraising</span>
-                <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', paddingLeft: '1.75rem' }}>
-                  {isCommercial
-                    ? 'A simple secure data room for investors, attorneys, and advisors without traditional VDR pricing.'
-                    : 'A simple secure data room for investors, attorneys, and advisors with watermarking and download logs.'}
-                </span>
-              </li>
-              <li style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontWeight: 600 }}><span style={{ color: 'var(--success)' }}>✓</span> Legal &amp; Professional Services</span>
-                <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', paddingLeft: '1.75rem' }}>Securely exchange client files while keeping access, downloads, and changes auditable.</span>
-              </li>
-              <li style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontWeight: 600 }}><span style={{ color: 'var(--success)' }}>✓</span> Operations &amp; HR</span>
-                <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', paddingLeft: '1.75rem' }}>Manage onboarding, offboarding, and sensitive documents with instant revocation when relationships end.</span>
-              </li>
-            </ul>
+
+          {/* 2. Role-based & Folder-level Access Control */}
+          <div className="tv-cap-row tv-cap-row-reverse">
+            <div className="tv-cap-copy">
+              <span className="tv-eyebrow">Access Control</span>
+              <h3 className="tv-h2" style={{ fontSize: '1.5rem' }}>
+                Organize users into groups and lock down folders without IT overhead.
+              </h3>
+              <p className="tv-body">
+                Separate workspace administrators from everyday members and external recipients. Grant folder access to individuals or groups, and let permissions inherit cleanly down nested subfolders.
+              </p>
+              <ul className="tv-cap-bullets">
+                <li>
+                  <BulletIcon />
+                  <span>Assign Admin or Member roles and toggle upload rights independently per user for true read-only distribution.</span>
+                </li>
+                <li>
+                  <BulletIcon />
+                  <span>Group users by department, client, or project so onboarding or offboarding takes seconds.</span>
+                </li>
+                <li>
+                  <BulletIcon />
+                  <span>Disable or remove a user once and immediately cut off web and desktop sync access across the workspace.</span>
+                </li>
+              </ul>
+            </div>
+            <div className="tv-cap-visual">
+              <FolderAccessPreview />
+            </div>
+          </div>
+
+          {/* 3. Audit & Accountability */}
+          <div className="tv-cap-row">
+            <div className="tv-cap-copy">
+              <span className="tv-eyebrow">Download Auditing</span>
+              <h3 className="tv-h2" style={{ fontSize: '1.5rem' }}>
+                Know who accessed, downloaded, or changed every file.
+              </h3>
+              <p className="tv-body">
+                TeamVault records authentication events, file views, downloads, uploads, permission updates, deletions, and geofence blocks in a searchable admin audit log.
+              </p>
+              <ul className="tv-cap-bullets">
+                <li>
+                  <BulletIcon />
+                  <span>Every verified download requires recipient authentication, tying each file copy to a verified identity.</span>
+                </li>
+                <li>
+                  <BulletIcon />
+                  <span>Inspect event details including actor identity, IP address, country, browser/OS metadata, and desktop sync origin.</span>
+                </li>
+                <li>
+                  <BulletIcon />
+                  <span>Included on every plan — no enterprise add-on required to see who downloaded your documents.</span>
+                </li>
+              </ul>
+            </div>
+            <div className="tv-cap-visual">
+              <AuditLogPreview />
+            </div>
+          </div>
+
+          {/* 4. Desktop Integration, Versions & Recovery */}
+          <div className="tv-cap-row tv-cap-row-reverse">
+            <div className="tv-cap-copy">
+              <span className="tv-eyebrow">Desktop Sync &amp; Recovery</span>
+              <h3 className="tv-h2" style={{ fontSize: '1.5rem' }}>
+                Work from local folders with version history and recycle bin protection.
+              </h3>
+              <p className="tv-body">
+                Use the browser vault for fast distribution, or install TeamVault Drive on Windows and Linux to keep workspace folders synced locally with the same permissions and audit logging.
+              </p>
+              <ul className="tv-cap-bullets">
+                <li>
+                  <BulletIcon />
+                  <span>Native TeamVault Drive desktop client for Windows (.msi) and Linux with PKCE OAuth sign-in.</span>
+                </li>
+                <li>
+                  <BulletIcon />
+                  <span>Automatic file version history on every overwrite, plus soft-delete Recycle Bin recovery (30 days to indefinite by plan).</span>
+                </li>
+                {isCommercial && (
+                  <li>
+                    <BulletIcon />
+                    <span>Built-in Slack integration for sharing vault files, link previews, and admin activity alerts.</span>
+                  </li>
+                )}
+              </ul>
+            </div>
+            <div className="tv-cap-visual">
+              <DesktopAndHistoryPreview />
+            </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   )
 }

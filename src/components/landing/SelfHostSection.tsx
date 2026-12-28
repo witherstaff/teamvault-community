@@ -1,33 +1,27 @@
-'use client'
-
 import React from 'react'
 
 export function SelfHostSection() {
   return (
-    <section className="landing-section landing-section-alt" id="self-host">
-      <div style={{ maxWidth: '44rem', width: '100%', textAlign: 'center', margin: '0 auto' }}>
-        <h2 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>
-          Prefer to self-host?
-        </h2>
-        <p style={{ fontSize: '1.0625rem', lineHeight: 1.6, color: 'var(--text-secondary)', marginBottom: '1.75rem' }}>
-          TeamVault Community is a source-available, self-hostable edition of TeamVault. Run it on your own infrastructure, inspect the code, and contribute to the project.
-        </p>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
+    <section className="tv-section tv-section-subtle" id="self-host" aria-labelledby="selfhost-heading">
+      <div className="tv-container">
+        <div className="tv-selfhost-bar">
+          <div style={{ maxWidth: 640 }}>
+            <span className="tv-eyebrow">Self-hosting option</span>
+            <h2 id="selfhost-heading" className="tv-h2" style={{ fontSize: '1.5rem' }}>
+              Prefer to run TeamVault on your own infrastructure?
+            </h2>
+            <p className="tv-body">
+              TeamVault Community Edition is source-available on GitHub. Deploy it with your own S3-compatible bucket and Auth0 tenant, or stay on TeamVault Cloud for managed hosting, billing, and Slack integration.
+            </p>
+          </div>
+
           <a
             href="https://github.com/witherstaff/teamvault-community"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-secondary"
-            style={{ padding: '0.625rem 1.25rem', fontSize: '0.9375rem', gap: '0.5rem' }}
+            className="tv-btn tv-btn-secondary"
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-              style={{ flexShrink: 0 }}
-            >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 fillRule="evenodd"
                 clipRule="evenodd"
@@ -36,9 +30,6 @@ export function SelfHostSection() {
             </svg>
             <span>View on GitHub</span>
           </a>
-          <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-            Commercial and hosted features are available through TeamVault Cloud.
-          </span>
         </div>
       </div>
     </section>

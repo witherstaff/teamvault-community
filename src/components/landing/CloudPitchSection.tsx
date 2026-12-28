@@ -1,36 +1,26 @@
-'use client'
-
 import React from 'react'
 
 export function CloudPitchSection() {
   return (
-    <section className="landing-section" style={{ borderTop: '1px solid var(--border)', padding: '5rem 2rem' }}>
-      <div style={{ maxWidth: '44rem', width: '100%', textAlign: 'center', margin: '0 auto' }}>
-        <h2 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>
-          Want TeamVault without managing the infrastructure?
-        </h2>
-        <p style={{ fontSize: '1.125rem', lineHeight: 1.6, color: 'var(--text-secondary)', marginBottom: '1.75rem' }}>
-          Use the fully managed commercial service at{' '}
+    <section className="tv-section" aria-labelledby="cloud-pitch-heading">
+      <div className="tv-container">
+        <div className="tv-selfhost-bar">
+          <div style={{ maxWidth: 640 }}>
+            <span className="tv-eyebrow">Managed service</span>
+            <h2 id="cloud-pitch-heading" className="tv-h2" style={{ fontSize: '1.5rem' }}>
+              Want TeamVault without managing infrastructure?
+            </h2>
+            <p className="tv-body">
+              TeamVault Cloud provides managed hosting, storage, updates, Stripe billing, and Slack integration — starting at $25/month with unlimited users.
+            </p>
+          </div>
           <a
-            href="https://teamvault.cloud"
+            href="https://www.teamvault.cloud"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'underline' }}
+            className="tv-btn tv-btn-primary"
           >
-            TeamVault Cloud
-          </a>
-          .
-        </p>
-        <div>
-          <a
-            href="https://teamvault.cloud"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-            style={{ padding: '0.75rem 1.75rem', fontSize: '0.9375rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-          >
-            <span>Visit TeamVault Cloud</span>
-            <span aria-hidden="true">→</span>
+            Visit TeamVault Cloud
           </a>
         </div>
       </div>

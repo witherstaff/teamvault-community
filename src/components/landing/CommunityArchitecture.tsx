@@ -1,66 +1,69 @@
-'use client'
-
 import React from 'react'
 import Link from 'next/link'
 
 export function CommunityArchitecture() {
   return (
-    <section id="architecture" className="landing-section landing-section-alt">
-      <div className="max-w-3xl text-center mb-12">
-        <h2>Open Architecture. Complete Ownership.</h2>
-        <p className="mt-4 text-secondary">
-          Deploy TeamVault Community on your own infrastructure. Connect any S3-compatible storage backend with zero vendor lock-in and unlimited team members.
-        </p>
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', width: '100%', maxWidth: '1200px' }}>
-        <div className="landing-card">
-          <div className="landing-card-icon">🗄️</div>
-          <div className="text-sm font-semibold text-accent mb-2 uppercase tracking-wide">Bring Your Own Storage</div>
-          <p className="text-sm text-secondary mb-3">Seamless integration with any S3-compatible object storage provider:</p>
-          <ul style={{ fontSize: '0.875rem' }}>
-            <li>Cloudflare R2 (Zero egress fees)</li>
-            <li>Amazon Web Services (AWS S3)</li>
-            <li>Wasabi Hot Cloud Storage</li>
-            <li>Backblaze B2 &amp; DigitalOcean Spaces</li>
-            <li>Local / Private MinIO &amp; Ceph RGW</li>
-          </ul>
+    <section id="architecture" className="tv-section" aria-labelledby="arch-heading">
+      <div className="tv-container">
+        <div className="tv-section-head">
+          <span className="tv-eyebrow">Self-hosted architecture</span>
+          <h2 id="arch-heading" className="tv-h2">
+            Run on your own infrastructure with any S3-compatible storage.
+          </h2>
+          <p className="tv-lead">
+            TeamVault Community gives you full source visibility and storage ownership with unlimited users and no per-seat licensing.
+          </p>
         </div>
 
-        <div className="landing-card">
-          <div className="landing-card-icon">🔐</div>
-          <div className="text-sm font-semibold text-accent mb-2 uppercase tracking-wide">Enterprise Security Stack</div>
-          <p className="text-sm text-secondary mb-3">Engineered for defense-in-depth and strict confidentiality:</p>
-          <ul style={{ fontSize: '0.875rem' }}>
-            <li>AES-256 encrypted storage at rest</li>
-            <li>120-second single-use token delivery</li>
-            <li>Dynamic PDF downloader watermarking</li>
-            <li>Verified downloads with IP/Email allowlists</li>
-            <li>Tamper-resistant audit log trail</li>
-          </ul>
+        <div className="tv-arch-grid">
+          <div className="tv-arch-card">
+            <span className="tv-solution-tag">Storage</span>
+            <h3 className="tv-h3" style={{ marginTop: '0.35rem' }}>Bring your own S3 backend</h3>
+            <p className="tv-body">Connect any S3-compatible object store with zero vendor lock-in:</p>
+            <ul>
+              <li>Cloudflare R2</li>
+              <li>Amazon S3 (AWS)</li>
+              <li>Wasabi Hot Cloud Storage</li>
+              <li>Backblaze B2 &amp; DigitalOcean Spaces</li>
+              <li>Self-hosted MinIO &amp; Ceph RGW</li>
+            </ul>
+          </div>
+
+          <div className="tv-arch-card">
+            <span className="tv-solution-tag">Security</span>
+            <h3 className="tv-h3" style={{ marginTop: '0.35rem' }}>Server-enforced access controls</h3>
+            <p className="tv-body">Built for controlled internal and external document distribution:</p>
+            <ul>
+              <li>120-second expiring presigned download URLs</li>
+              <li>Dynamic PDF cover-page watermarking</li>
+              <li>Verified downloads with email &amp; IP allowlists</li>
+              <li>Country-based geofencing &amp; bypass codes</li>
+              <li>Centralized activity audit log</li>
+            </ul>
+          </div>
+
+          <div className="tv-arch-card">
+            <span className="tv-solution-tag">Desktop Sync</span>
+            <h3 className="tv-h3" style={{ marginTop: '0.35rem' }}>TeamVault Drive client</h3>
+            <p className="tv-body">Native desktop client built in Go with background sync:</p>
+            <ul>
+              <li>Windows installer (.msi)</li>
+              <li>Linux native binary</li>
+              <li>Bidirectional workspace folder sync</li>
+              <li>PKCE OAuth authentication</li>
+              <li>Same folder ACLs and audit logging</li>
+            </ul>
+          </div>
         </div>
 
-        <div className="landing-card">
-          <div className="landing-card-icon">🖥️</div>
-          <div className="text-sm font-semibold text-accent mb-2 uppercase tracking-wide">TeamVault Drive Sync</div>
-          <p className="text-sm text-secondary mb-3">Native desktop client built with Go and modern web view:</p>
-          <ul style={{ fontSize: '0.875rem' }}>
-            <li>Windows (.msi) installer available</li>
-            <li>Linux native binary available</li>
-            <li>Bidirectional background sync engine</li>
-            <li>System tray integration &amp; notifications</li>
-            <li>Secure PKCE OAuth authentication</li>
-          </ul>
+        <div style={{ marginTop: '2rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <Link href="/tutorial" className="tv-btn tv-btn-secondary">
+            Read the User Guide
+          </Link>
+          <a href="/auth/login?returnTo=/vault" className="tv-btn tv-btn-primary">
+            Access Vault
+          </a>
         </div>
-      </div>
-
-      <div style={{ marginTop: '2.5rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-        <a href="/tutorial" className="btn btn-secondary">
-          Read the Setup Guide →
-        </a>
-        <a href="/auth/login?returnTo=/vault" className="btn btn-primary">
-          Access Your Vault →
-        </a>
       </div>
     </section>
   )

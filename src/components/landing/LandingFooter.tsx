@@ -1,52 +1,98 @@
-'use client'
-
 import React from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
 
 interface LandingFooterProps {
-  user: any
-  onStartTrial?: () => void
   isCommercial?: boolean
 }
 
-export function LandingFooter({ user, onStartTrial, isCommercial = true }: LandingFooterProps) {
+export function LandingFooter({ isCommercial = true }: LandingFooterProps) {
+  const year = new Date().getFullYear()
+
   return (
-    <footer className="landing-footer">
-      <div className="max-w-3xl mx-auto mb-8">
-        <h2 className="mb-4" style={{ color: 'var(--text-primary)' }}>
-          {isCommercial
-            ? 'Secure your team without per-user pricing.'
-            : 'Secure file sharing on your own infrastructure.'}
-        </h2>
-        {user ? (
-          <a href="/vault" className="btn btn-primary" style={{ padding: '0.875rem 2rem', fontSize: '1rem' }}>
-            Enter Vault
-          </a>
-        ) : isCommercial ? (
-          <button onClick={onStartTrial} className="btn btn-primary" style={{ padding: '0.875rem 2rem', fontSize: '1rem' }}>
-            Start your free trial. Secure your team for $25/month after trial.
-          </button>
-        ) : (
-          <a href="/auth/login?returnTo=/vault" className="btn btn-primary" style={{ padding: '0.875rem 2rem', fontSize: '1rem' }}>
-            Access Vault
-          </a>
-        )}
+    <footer className="tv-footer">
+      <div className="tv-container">
+        <div className="tv-footer-grid">
+          <div className="tv-footer-brand">
+            <Link href="/" className="tv-brand-link" aria-label="TeamVault home">
+              <Image
+                src="/images/teamvault-shield-name.png"
+                alt="TeamVault"
+                width={150}
+                height={34}
+                style={{ width: 'auto', height: 32 }}
+              />
+            </Link>
+            <p>
+              Secure business file management and document distribution with flat-rate, storage-based pricing and unlimited users.
+            </p>
+          </div>
+
+          <div className="tv-footer-col">
+            <h3>Product</h3>
+            <ul>
+              <li><a href="#capabilities">Capabilities</a></li>
+              <li><a href="#solutions">Solutions</a></li>
+              {isCommercial ? (
+                <li><a href="#pricing">Pricing</a></li>
+              ) : (
+                <li><a href="#architecture">Architecture</a></li>
+              )}
+              <li><a href="#security">Security</a></li>
+              <li><a href="/Downloads/teamvault-drive.msi" download="teamvault-drive.msi">TeamVault Drive (Windows)</a></li>
+              <li><a href="/Downloads/teamvault-drive-linux" download="teamvault-drive-linux">TeamVault Drive (Linux)</a></li>
+            </ul>
+          </div>
+
+          <div className="tv-footer-col">
+            <h3>Resources</h3>
+            <ul>
+              <li><Link href="/tutorial">User Guide</Link></li>
+              <li><Link href="/verify">Verify Download</Link></li>
+              {isCommercial ? (
+                <>
+                  <li><Link href="/agent">Agent API</Link></li>
+                  <li>
+                    <a
+                      href="https://github.com/witherstaff/teamvault-community"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Community Edition (GitHub)
+                    </a>
+                  </li>
+                </>
+              ) : (
+                <li>
+                  <a
+                    href="https://www.teamvault.cloud"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    TeamVault Cloud (Managed SaaS)
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+
+          <div className="tv-footer-col">
+            <h3>Contact &amp; Account</h3>
+            <ul>
+              <li><a href="/auth/login?returnTo=/vault">Log in to Vault</a></li>
+              <li>
+                <a href="mailto:enterprise@teamvault.cloud">enterprise@teamvault.cloud</a>
+              </li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="tv-footer-bottom">
+          <span>&copy; {year} TeamVault. All rights reserved.</span>
+          <span>Flat-rate business file distribution · Unlimited users</span>
+        </div>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
-        {isCommercial ? (
-          <>
-            <a href="#pricing" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Pricing</a>
-            <a href="https://github.com/witherstaff/teamvault-community" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Community Edition</a>
-          </>
-        ) : (
-          <a href="https://teamvault.cloud" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Commercial SaaS</a>
-        )}
-        <a href="/tutorial" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>User Guide</a>
-        <a href="/verify" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Verify Download</a>
-        <a href="#" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Terms of Service</a>
-        <a href="#" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Privacy Policy</a>
-        <a href="#" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Contact</a>
-      </div>
-      <p>&copy; {new Date().getFullYear()} TeamVault &middot; All rights reserved.</p>
     </footer>
   )
 }

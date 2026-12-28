@@ -1,66 +1,82 @@
-'use client'
-
 import React from 'react'
+import Link from 'next/link'
 
-export function LandingSecurity() {
+interface LandingSecurityProps {
+  isCommercial?: boolean
+}
+
+export function LandingSecurity({ isCommercial = true }: LandingSecurityProps) {
   return (
-    <section className="landing-section">
-      <div className="max-w-3xl text-center mb-12">
-        <h2>Security explained in plain English.</h2>
-        <p className="mt-4 text-secondary">Built on enterprise-grade cloud infrastructure so your data is highly available and deeply secured.</p>
+    <section id="security" className="tv-section tv-section-subtle" aria-labelledby="security-heading">
+      <div className="tv-container">
+        <div className="tv-section-head">
+          <span className="tv-eyebrow">Security &amp; access management</span>
+          <h2 id="security-heading" className="tv-h2">
+            Technical controls you can inspect and verify.
+          </h2>
+          <p className="tv-lead">
+            TeamVault enforces authentication, short-lived transfer URLs, and server-side access checks on every request — without relying on obscure links.
+          </p>
+        </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '2rem', marginTop: '3rem' }}>
-          <div style={{ textAlign: 'left', width: '220px' }}>
-            <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>🔑</div>
-            <div className="font-semibold mb-1">Encrypted Storage</div>
-            <div className="text-sm text-secondary">Files are encrypted at rest using AES-256 encryption.</div>
+        <div className="tv-spec-grid">
+          <div className="tv-spec-item">
+            <h3>Short-lived presigned delivery</h3>
+            <p>
+              Files are never exposed via permanent public URLs. Download links expire automatically after 120 seconds, and upload URLs expire after 15 minutes.
+            </p>
           </div>
-          <div style={{ textAlign: 'left', width: '220px' }}>
-            <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>⏱️</div>
-            <div className="font-semibold mb-1">Secure Tokens</div>
-            <div className="text-sm text-secondary">Links expire automatically after 120 seconds.</div>
+
+          <div className="tv-spec-item">
+            <h3>Encrypted transport &amp; object storage</h3>
+            <p>
+              {isCommercial
+                ? 'All traffic is protected with TLS in transit. Files are stored behind unguessable object keys on encrypted S3-compatible object storage (Cloudflare R2 on TeamVault Cloud).'
+                : 'All traffic is protected with TLS in transit. Files are stored behind unguessable object keys on your own S3-compatible storage (Cloudflare R2, AWS S3, Wasabi, Backblaze B2, or MinIO).'}
+            </p>
           </div>
-          <div style={{ textAlign: 'left', width: '220px' }}>
-            <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>🔍</div>
-            <div className="font-semibold mb-1">Traceable Watermarking</div>
-            <div className="text-sm text-secondary">Automatically watermark sensitive PDFs so shared copies can be traced back to the recipient.</div>
+
+          <div className="tv-spec-item">
+            <h3>Identity-backed authentication</h3>
+            <p>
+              Web sessions use Auth0 authentication, and TeamVault Drive uses PKCE OAuth tokens rather than stored passwords. Verified download recipients authenticate before receiving a file.
+            </p>
+          </div>
+
+          <div className="tv-spec-item">
+            <h3>Dynamic PDF cover-page watermarking</h3>
+            <p>
+              Watermarked PDFs receive a prepended cover page stamped with downloader email, IP address, UTC timestamp, session ID, and SHA-256 file fingerprint.
+            </p>
+          </div>
+
+          <div className="tv-spec-item">
+            <h3>Country-level geofencing</h3>
+            <p>
+              Restrict workspace access to approved countries. Authorized users traveling outside allowed regions can request a time-limited, 5-minute emailed bypass code.
+            </p>
+          </div>
+
+          <div className="tv-spec-item">
+            <h3>Instant revocation &amp; recovery</h3>
+            <p>
+              Disable a user, remove group membership, or revoke a verified download link from the admin console. Soft-deleted files remain recoverable in the Recycle Bin according to plan retention.
+            </p>
           </div>
         </div>
-      </div>
 
-      <div className="max-w-3xl w-full" style={{ borderTop: '1px solid var(--border)', paddingTop: '4rem', marginTop: '2rem' }}>
-        <h3 className="text-center mb-8 text-xl">The TeamVault security journey:</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem', textAlign: 'center' }}>
+        <div className="tv-verify-bar">
           <div>
-            <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--text-primary)', color: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', fontWeight: 700 }}>1</div>
-            <div className="font-semibold mb-1">Upload securely</div>
-            <div className="text-sm text-secondary">AES-256 encrypted at rest</div>
+            <h3 className="tv-h3" style={{ marginBottom: '0.2rem' }}>
+              Verify a downloaded document&apos;s authenticity
+            </h3>
+            <p className="tv-body" style={{ fontSize: '0.875rem' }}>
+              Anyone with a watermarked TeamVault PDF can check its SHA-256 fingerprint against the original download record.
+            </p>
           </div>
-          <div>
-            <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--text-primary)', color: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', fontWeight: 700 }}>2</div>
-            <div className="font-semibold mb-1">Control access</div>
-            <div className="text-sm text-secondary">Role-based, folder-level permissions</div>
-          </div>
-          <div>
-            <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--text-primary)', color: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', fontWeight: 700 }}>3</div>
-            <div className="font-semibold mb-1">Verify recipients</div>
-            <div className="text-sm text-secondary">Email &amp; IP restrictions before delivery</div>
-          </div>
-          <div>
-            <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--text-primary)', color: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', fontWeight: 700 }}>4</div>
-            <div className="font-semibold mb-1">Track downloads</div>
-            <div className="text-sm text-secondary">Every action logged with identity &amp; timestamp</div>
-          </div>
-          <div>
-            <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--text-primary)', color: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', fontWeight: 700 }}>5</div>
-            <div className="font-semibold mb-1">Revoke instantly</div>
-            <div className="text-sm text-secondary">Server-side revocation across all devices</div>
-          </div>
-          <div>
-            <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--text-primary)', color: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', fontWeight: 700 }}>6</div>
-            <div className="font-semibold mb-1">Retain audit history</div>
-            <div className="text-sm text-secondary">Tamper-resistant record of every action</div>
-          </div>
+          <Link href="/verify" className="tv-btn tv-btn-secondary tv-btn-sm">
+            Open verification tool
+          </Link>
         </div>
       </div>
     </section>

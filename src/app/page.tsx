@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import HomePageClient from './HomePageClient'
+import { COMMERCIAL_FAQ_ITEMS, COMMUNITY_FAQ_ITEMS } from '@/components/landing/faq-data'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,116 +15,102 @@ function isCommercialMode(): boolean {
 }
 
 const commercialMetadata: Metadata = {
-      metadataBase: new URL(APP_URL),
-      title: 'TeamVault — Secure File Sharing Without Per-User Pricing',
-      description:
-        'Secure team file sharing from $25/month. Unlimited users, controlled access, verified downloads, and a complete audit history. Pay for storage, not seats.',
-      keywords: [
-        'secure team file vault',
-        'team file storage',
-        'role-based access control file sharing',
-        'flat rate file storage unlimited users',
-        'secure document management',
-        'PDF watermarking software',
-        'verified file downloads',
-        'team document vault',
-        'secure file sharing for teams',
-        'audit log file sharing',
-        'no per seat file storage',
-        'team file permissions',
-        'encrypted file storage teams',
-      ],
-      authors: [{ name: 'TeamVault' }],
-      creator: 'TeamVault',
-      publisher: 'TeamVault',
-      robots: {
-        index: true,
-        follow: true,
-        googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' },
+  metadataBase: new URL(APP_URL),
+  title: 'TeamVault — Business File Distribution Without Per-User Pricing',
+  description:
+    'Flat-rate business file management and secure document distribution from $25/month. Unlimited users, role-based folder access, dynamic PDF watermarking, and full download auditing.',
+  authors: [{ name: 'TeamVault' }],
+  creator: 'TeamVault',
+  publisher: 'TeamVault',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' },
+  },
+  alternates: {
+    canonical: APP_URL,
+  },
+  openGraph: {
+    type: 'website',
+    url: APP_URL,
+    siteName: 'TeamVault',
+    title: 'TeamVault — Business File Distribution Without Per-User Pricing',
+    description:
+      'Unlimited users, folder-level access control, dynamic PDF watermarking, and complete download auditing from $25/month. Pay for storage, not seats.',
+    images: [
+      {
+        url: `${APP_URL}/images/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: 'TeamVault — Flat-rate business file management and secure document distribution',
       },
-      alternates: {
-        canonical: APP_URL,
-      },
-      openGraph: {
-        type: 'website',
-        url: APP_URL,
-        siteName: 'TeamVault',
-        title: 'TeamVault — Secure File Sharing Without Per-User Pricing',
-        description:
-          'Unlimited users, controlled access, verified downloads, and complete audit history from $25/month. Pay for storage, not seats.',
-        images: [
-          {
-            url: `${APP_URL}/images/og-image.png`,
-            width: 1200,
-            height: 630,
-            alt: 'TeamVault — Secure Team File Vault',
-          },
-        ],
-        locale: 'en_US',
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: 'TeamVault — Secure File Sharing Without Per-User Pricing',
-        description:
-          'Secure file sharing for teams from $25/month. Unlimited users, verified downloads, and tamper-resistant audit history. Pay for storage, not seats.',
-        images: [`${APP_URL}/images/og-image.png`],
-      },
-    }
+    ],
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'TeamVault — Business File Distribution Without Per-User Pricing',
+    description:
+      'Flat-rate business file storage and secure document distribution from $25/month. Unlimited users, PDF watermarking, and full download auditing.',
+    images: [`${APP_URL}/images/og-image.png`],
+  },
+}
 
 const communityMetadata: Metadata = {
-      metadataBase: new URL(APP_URL),
-      title: 'TeamVault Community Edition — Self-Hosted Secure Team File Vault',
-      description:
-        'TeamVault Community is the source-available, self-hosted edition of TeamVault, with unlimited users, controlled access, verified downloads, and complete audit history.',
-      keywords: [
-        'teamvault community edition',
-        'self hosted team file vault',
-        'private team file storage',
-        'source-available file vault',
-        'role-based access control file sharing',
-        'unlimited users self hosted storage',
-        'secure document management',
-        'PDF watermarking software',
-        'verified file downloads',
-        'tamper resistant audit log',
-        's3 compatible team drive',
-      ],
-      authors: [{ name: 'TeamVault' }],
-      creator: 'TeamVault',
-      publisher: 'TeamVault',
-      robots: {
-        index: true,
-        follow: true,
-        googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' },
+  metadataBase: new URL(APP_URL),
+  title: 'TeamVault Community Edition — Self-Hosted Business File Vault',
+  description:
+    'Source-available, self-hosted business file management on your own S3-compatible storage. Unlimited users, folder-level access control, PDF watermarking, and full download auditing.',
+  authors: [{ name: 'TeamVault' }],
+  creator: 'TeamVault',
+  publisher: 'TeamVault',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' },
+  },
+  alternates: {
+    canonical: APP_URL,
+  },
+  openGraph: {
+    type: 'website',
+    url: APP_URL,
+    siteName: 'TeamVault Community Edition',
+    title: 'TeamVault Community Edition — Self-Hosted Business File Vault',
+    description:
+      'Self-hosted business file management on your own S3-compatible storage with unlimited users, PDF watermarking, and download auditing.',
+    images: [
+      {
+        url: `${APP_URL}/images/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: 'TeamVault Community Edition',
       },
-      alternates: {
-        canonical: APP_URL,
+    ],
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'TeamVault Community Edition — Self-Hosted Business File Vault',
+    description:
+      'Self-hosted business file management on S3-compatible storage. Unlimited users, PDF watermarking, and full download auditing.',
+    images: [`${APP_URL}/images/og-image.png`],
+  },
+}
+
+function buildFaqSchema(items: { question: string; answer: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
       },
-      openGraph: {
-        type: 'website',
-        url: APP_URL,
-        siteName: 'TeamVault Community Edition',
-        title: 'TeamVault Community Edition — Self-Hosted Secure Team File Vault',
-        description:
-          'TeamVault Community is the source-available, self-hosted edition of TeamVault, with unlimited users, controlled access, verified downloads, and complete audit history.',
-        images: [
-          {
-            url: `${APP_URL}/images/og-image.png`,
-            width: 1200,
-            height: 630,
-            alt: 'TeamVault Community Edition',
-          },
-        ],
-        locale: 'en_US',
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: 'TeamVault Community Edition — Self-Hosted Secure Team File Vault',
-        description:
-          'Self-hosted secure file sharing for teams. Unlimited users, verified downloads, and tamper-resistant audit history.',
-        images: [`${APP_URL}/images/og-image.png`],
-      },
-    }
+    })),
+  }
+}
 
 const commercialJsonLd = {
   '@context': 'https://schema.org',
@@ -151,52 +138,73 @@ const commercialJsonLd = {
       name: 'TeamVault',
       url: APP_URL,
       applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Web, Windows, macOS, Linux',
+      operatingSystem: 'Web, Windows, Linux',
       description:
-        'Secure team file vault with role-based access control, PDF watermarking, verified downloads, desktop sync, and complete audit logging. Flat-rate pricing — unlimited users.',
+        'Business file management and secure document distribution platform with flat-rate storage pricing, unlimited users, role-based access control, dynamic PDF watermarking, and complete audit logging.',
       offers: [
         {
           '@type': 'Offer',
           name: 'Team',
           price: '25.00',
           priceCurrency: 'USD',
-          priceSpecification: { '@type': 'UnitPriceSpecification', price: '25.00', priceCurrency: 'USD', unitText: 'MONTH' },
-          description: 'Team file security for $25/month. Unlimited users. 1 TB included. Role-based access, 100 verified downloads/mo, 90-day audit history.',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: '25.00',
+            priceCurrency: 'USD',
+            unitText: 'MONTH',
+          },
+          description:
+            '1 TB storage, unlimited users, 100 verified downloads/month, 30-day recycle bin retention, role-based folder access, and full audit log.',
         },
         {
           '@type': 'Offer',
           name: 'Pro',
           price: '99.00',
           priceCurrency: 'USD',
-          priceSpecification: { '@type': 'UnitPriceSpecification', price: '99.00', priceCurrency: 'USD', unitText: 'MONTH' },
-          description: 'Secure file collaboration for growing teams. Unlimited users, 5 TB storage, more verified downloads, and extended audit history.',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: '99.00',
+            priceCurrency: 'USD',
+            unitText: 'MONTH',
+          },
+          description:
+            '5 TB storage, unlimited users, 500 verified downloads/month, 90-day recycle bin retention, role-based folder access, and full audit log.',
         },
         {
           '@type': 'Offer',
           name: 'Business',
           price: '199.00',
           priceCurrency: 'USD',
-          priceSpecification: { '@type': 'UnitPriceSpecification', price: '199.00', priceCurrency: 'USD', unitText: 'MONTH' },
-          description: 'Advanced file security for organizations that need higher limits, long-term auditability, and priority support.',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: '199.00',
+            priceCurrency: 'USD',
+            unitText: 'MONTH',
+          },
+          description:
+            '8 TB storage, unlimited users, 5,000 verified downloads/month, 365-day recycle bin retention, role-based folder access, and full audit log.',
         },
         {
           '@type': 'Offer',
           name: 'Enterprise',
-          description: 'Custom capacity, dedicated infrastructure, and tailored SLAs for large organizations. Contact TeamVault to discuss.',
+          description:
+            'Custom storage capacity, unlimited verified downloads, indefinite recycle bin retention, and tailored commercial terms.',
         },
       ],
       featureList: [
-        'Role-based access control',
-        'PDF watermarking with downloader identity',
-        'Verified downloads with email and IP restrictions',
-        'Complete forensic audit logs',
-        'Desktop sync for Windows, macOS, and Linux',
-        'Temporary 120-second download tokens',
-        'Folder-level permission inheritance',
-        'AES-256 encrypted storage',
+        'Flat-rate storage-based pricing with unlimited users',
+        'Role-based and folder-level access control with groups',
+        'Verified downloads with email allowlists, IP restrictions, expiry, and download limits',
+        'Dynamic PDF cover-page watermarking with SHA-256 verification',
+        'Centralized download and activity audit log',
+        'TeamVault Drive desktop sync for Windows and Linux',
+        'Temporary 120-second presigned download URLs',
+        'Country-based geofencing with emailed bypass codes',
+        'File version history and soft-delete recycle bin',
       ],
       publisher: { '@id': `${APP_URL}/#organization` },
     },
+    buildFaqSchema(COMMERCIAL_FAQ_ITEMS),
   ],
 }
 
@@ -226,21 +234,22 @@ const communityJsonLd = {
       name: 'TeamVault Community Edition',
       url: APP_URL,
       applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Web, Windows, macOS, Linux',
+      operatingSystem: 'Web, Windows, Linux',
       description:
-        'Self-hosted secure team file vault with role-based access control, PDF watermarking, verified downloads, desktop sync, and complete forensic audit logging.',
+        'Self-hosted business file management and document distribution platform on S3-compatible storage with unlimited users, PDF watermarking, and full audit logging.',
       featureList: [
         'Self-hosted on any S3-compatible storage',
         'Unlimited users with no per-seat licensing',
-        'Role-based access control and folder permissions',
-        'Dynamic PDF watermarking with downloader identity',
-        'Verified downloads with email and IP restrictions',
-        'Complete forensic audit logs',
-        'Desktop sync for Windows, macOS, and Linux',
-        'Temporary 120-second download tokens',
+        'Role-based and folder-level access control',
+        'Dynamic PDF cover-page watermarking with SHA-256 verification',
+        'Verified downloads with email and IP allowlists',
+        'Centralized activity audit log',
+        'TeamVault Drive desktop sync for Windows and Linux',
+        'Temporary 120-second presigned download URLs',
       ],
       publisher: { '@id': `${APP_URL}/#organization` },
     },
+    buildFaqSchema(COMMUNITY_FAQ_ITEMS),
   ],
 }
 
