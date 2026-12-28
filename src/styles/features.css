@@ -1,4 +1,27 @@
 /* ── Landing Page (Marketing) ──────────────────────────────────── */
+/* Public pages use body text in the muted colour, so it needs AA contrast */
+:root:not(.dark) :is(.landing-page, .public-page) {
+  --text-muted: #475569;
+  --accent: #1D4ED8;
+  --warning: #92400E;
+}
+
+.dark :is(.landing-page, .public-page) {
+  --text-muted: #9CA3AF;
+}
+
+.landing-page > main {
+  width: 100%;
+}
+
+@media (max-width: 560px) {
+  .landing-page .landing-nav {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+  }
+}
+
 .landing-page {
   background: var(--bg);
   color: var(--text-primary);

@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useUser } from '@auth0/nextjs-auth0/client'
 import Link from 'next/link'
@@ -21,6 +21,16 @@ type WorkspaceRole = {
 
 const IS_COMMERCIAL = process.env.NEXT_PUBLIC_COMMERCIAL_MODE === 'true'
 
+const TRIAL_PLAN_IDS = ['team', 'pro', 'business']
+
+/** Plan chosen on the public site before sign-up. '1' is the value older pages stored. */
+function takeTrialIntent(): string | null {
+    const stored = localStorage.getItem('tv_trial_intent')
+    if (!stored) return null
+    localStorage.removeItem('tv_trial_intent')
+    return TRIAL_PLAN_IDS.includes(stored) ? stored : 'team'
+}
+
 export default function WorkspacePortal() {
     const { user, isLoading: isUserLoading } = useUser()
     const router = useRouter()
@@ -28,6 +38,10 @@ export default function WorkspacePortal() {
     const [loadingWs, setLoadingWs] = useState(true)
     const [error, setError] = useState('')
     const [actionLoading, setActionLoading] = useState(false)
+
+    // Plan picked on the public site; a ref so it survives effect re-runs
+    const trialPlan = useRef<string | null>(null)
+    const checkoutStarted = useRef(false)
 
     // Community Create Workspace Modal state
     const [showCreateModal, setShowCreateModal] = useState(false)
@@ -61,14 +75,14 @@ export default function WorkspacePortal() {
         }
     }
 
-    const startCheckout = async () => {
+    const startCheckout = useCallback(async () => {
         setActionLoading(true)
         setError('')
         try {
             const res = await fetch('/api/stripe/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ planId: 'team' }),
+                body: JSON.stringify({ planId: trialPlan.current ?? 'team' }),
             })
             const data = await res.json()
             if (!res.ok) {
@@ -83,8 +97,9 @@ export default function WorkspacePortal() {
             console.error('Failed to start trial', e)
             setError(e.message || 'Failed to start checkout process. Please try again.')
             setActionLoading(false)
+            setLoadingWs(false)
         }
-    }
+    }, [])
 
     const onAddWorkspaceClick = () => {
         if (IS_COMMERCIAL) {
@@ -113,8 +128,8 @@ export default function WorkspacePortal() {
         let checkoutRetries = 0
         const MAX_CHECKOUT_RETRIES = 15 // 30 seconds total
 
-        const trialIntent = localStorage.getItem('tv_trial_intent') === '1'
-        if (trialIntent) localStorage.removeItem('tv_trial_intent')
+        trialPlan.current ??= takeTrialIntent()
+        const trialIntent = trialPlan.current !== null
 
         const checkWorkspaces = () => {
             fetch('/api/user/workspaces')
@@ -131,6 +146,11 @@ export default function WorkspacePortal() {
                         // Show workspace selection screen
                         setWorkspaces(data)
                         setLoadingWs(false)
+                    } else if (IS_COMMERCIAL && trialIntent && !isCheckoutSuccess) {
+                        // New account that already chose a plan: go straight to checkout
+                        if (checkoutStarted.current) return
+                        checkoutStarted.current = true
+                        startCheckout()
                     } else if (isCheckoutSuccess && checkoutRetries < MAX_CHECKOUT_RETRIES) {
                         // Webhook may still be processing — poll until workspace appears
                         checkoutRetries++
@@ -150,7 +170,18 @@ export default function WorkspacePortal() {
         }
 
         checkWorkspaces()
-    }, [user, isUserLoading, router])
+    }, [user, isUserLoading, router, startCheckout])
+
+    // Returning from Stripe with the Back button can restore this page mid-checkout
+    useEffect(() => {
+        const onPageShow = (e: PageTransitionEvent) => {
+            if (!e.persisted) return
+            setActionLoading(false)
+            setLoadingWs(false)
+        }
+        window.addEventListener('pageshow', onPageShow)
+        return () => window.removeEventListener('pageshow', onPageShow)
+    }, [])
 
     const isCheckoutProcessing = loadingWs && typeof window !== 'undefined' && window.location.search.includes('checkout=success')
 

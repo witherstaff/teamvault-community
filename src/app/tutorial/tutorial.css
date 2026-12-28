@@ -13,3 +13,55 @@
   background: var(--surface-active);
   color: var(--accent);
 }
+
+.tutorial-header {
+  border-bottom: 1px solid var(--border);
+  padding: 0.875rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.tutorial-layout {
+  display: flex;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.tutorial-layout main {
+  overflow-wrap: anywhere;
+}
+.tutorial-layout main [id] {
+  scroll-margin-top: 1.5rem;
+}
+.tutorial-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 2rem;
+  align-self: flex-start;
+}
+.tutorial-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+@media (max-width: 860px) {
+  .tutorial-header {
+    padding: 0.875rem 1.25rem;
+  }
+  .tutorial-layout {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.5rem 1.25rem;
+  }
+  .tutorial-sidebar {
+    position: static;
+    width: 100%;
+  }
+  .tutorial-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}

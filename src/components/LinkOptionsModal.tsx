@@ -174,7 +174,7 @@ export function LinkOptionsModal({ workspaceId, objectId, filename, onClose }: L
                                 <label style={labelStyle}>Allowed IPs (comma-separated, blank = any IP)</label>
                                 <textarea rows={2} style={{ ...inputStyle, resize: 'vertical' }} value={ipsInput}
                                     onChange={e => { setIpsInput(e.target.value); markDirty() }}
-                                    placeholder="1.2.3.4, 10.0.0.0/24" />
+                                    placeholder="203.0.113.10, 198.51.100.24" />
                             </div>
 
                             {/* Watermark */}

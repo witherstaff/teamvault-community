@@ -1,7 +1,7 @@
 # TeamVault Community Edition
 
-> **Self-Hosted, Source-Available Team File Vault — Free for Internal Use**  
-> Secure file collaboration, folder-level access control, geofencing, verified distribution, and desktop synchronization — with zero per-seat licensing fees.
+> **A self-hosted, source-available file vault for sharing documents with any number of people.**  
+> Folder permissions, country rules, verified downloads and desktop sync. No license fee for internal use, and no per-user charge.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16_App_Router-black?logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
@@ -11,25 +11,25 @@
 
 ## Overview
 
-**TeamVault Community Edition** is a standalone, self-hostable secure file management and distribution platform. It gives organizations total sovereignty over their data by connecting directly to any S3-compatible object storage provider.
+**TeamVault Community Edition** is a standalone, self-hostable secure file management and distribution platform. Files are stored in your own S3-compatible bucket.
 
-- **No Per-Seat Pricing:** Pay only for your underlying cloud storage infrastructure. Add unlimited team members, clients, and contractors.
+- **No Per-Seat Pricing:** You pay for your own hosting, storage, database and sign-in service. Add unlimited team members, clients, and contractors.
 - **Direct-to-Storage Transfers:** Files upload and download directly between client browsers and your storage bucket via temporary presigned URLs (no server memory bottlenecks).
-- **Zero Proprietary Monetization:** No Stripe SDK, no credit card checkout requirements, and no Web3/blockchain dependencies.
+- **No Billing Code:** No Stripe SDK and no checkout. Slack integration, the Agent API and self-service billing are part of TeamVault Cloud only.
 
 ---
 
 ## Core Capabilities
 
-- **Folder Hierarchy & Inheritance:** Deeply nested directory structures with recursive permission inheritance and granular overrides.
+- **Folder Hierarchy & Inheritance:** Deeply nested directory structures with access rules that apply to every subfolder.
 - **Role-Based Access Control (RBAC):** Admin and User roles with upload permissions and workspace-level boundaries.
 - **User Groups:** Group-based folder access lists (ACLs) for scalable team administration.
-- **Geofencing & Security:** Restrict workspace access by country, with admin bypass immunity and time-limited, cryptographically hashed email bypass codes.
+- **Geofencing & Security:** Limit the countries the web vault can be opened from, with optional time-limited bypass codes sent by email.
 - **Verified Downloads:** Secure file distribution with download caps, expiration timers, recipient identity logging, and dynamic PDF cover-page watermarking.
 - **File Versioning:** Automatic version tracking on file overwrite with point-in-time restore capabilities.
 - **Recycle Bin:** Soft-deletion recovery with configurable automatic retention pruning.
-- **Desktop Synchronization:** Native bidirectional background desktop client integration (`TeamVault Drive` for Windows, macOS, and Linux).
-- **Forensic Audit Logging:** Immutable audit ledger recording logins, uploads, downloads, deletions, and administrative actions.
+- **Desktop Synchronization:** Native bidirectional background desktop client integration (`TeamVault Drive` for Windows and Linux).
+- **Audit Logging:** A log of logins, uploads, downloads, deletions, and administrative actions.
 - **Master Admin Dashboard:** Service-wide operator console (`/master-admin`) featuring authenticated environment variable auditing (`EnvCheckTab`), multi-tenant workspace management, storage quota overrides, platform statistics, and abuse takedowns.
 - **Preflight Environment Checker:** Built-in `/install-check` diagnostic tool to verify all database, storage, and Auth0 variables prior to first login (safely locked via `DISABLE_INSTALL_CHECK=true` in production).
 
@@ -42,9 +42,9 @@
 | **Framework** | Next.js 16 (App Router with Turbopack) |
 | **Language** | TypeScript 5 (Strict Mode) |
 | **Authentication** | Auth0 (Google OAuth, OpenID Connect) |
-| **Database** | PostgreSQL / Supabase (13 core normalized tables) |
+| **Database** | Supabase (PostgreSQL, 13 tables) |
 | **Object Storage** | Agnostic S3 (Cloudflare R2, AWS S3, Wasabi, MinIO, Backblaze B2, Google Cloud, Ceph, IBM COS) |
-| **PDF Processing** | `pdf-lib` (Dynamic forensic watermarking) |
+| **PDF Processing** | `pdf-lib` (watermark cover pages) |
 
 ---
 
@@ -53,7 +53,7 @@
 ### Prerequisites
 
 - **Node.js:** 20.9+ (Node.js 22 LTS recommended)
-- **Database:** PostgreSQL or a [Supabase](https://supabase.com) project
+- **Database:** A [Supabase](https://supabase.com) project, hosted or self-hosted
 - **Authentication:** [Auth0](https://auth0.com) Application (Regular Web Application)
 - **Object Storage:** Any S3-compatible bucket (e.g. Cloudflare R2, AWS S3, Wasabi, or MinIO)
 
@@ -106,7 +106,7 @@ MASTER_ADMIN_EMAILS=admin@yourcompany.com
 
 ### 3. Initialize the Database
 
-Execute the canonical Community schema in your PostgreSQL database (or Supabase SQL Editor):
+Run the Community schema in the Supabase SQL Editor:
 
 ```sql
 -- Run the contents of:
@@ -157,8 +157,8 @@ Visit **[http://localhost:3000](http://localhost:3000)** and sign in via Auth0 t
 ```
 src/
 ├── app/
-│   ├── page.tsx                    # Public landing page (Community presentation)
-│   ├── HomePageClient.tsx          # Local sign-in & workspace entry
+│   ├── page.tsx                    # Sign-in page (public home page on TeamVault Cloud)
+│   ├── (marketing)/                # TeamVault Cloud public pages (404 when self-hosted)
 │   ├── layout.tsx                  # Root HTML layout and providers
 │   ├── globals.css                 # Clean CSS theme & tokens
 │   ├── tutorial/                   # Comprehensive user & admin onboarding guide
@@ -180,7 +180,7 @@ src/
 ├── components/                     # Vault modals, file list, uploaders, and landing sections
 ├── lib/
 │   ├── access.ts                   # Recursive folder authorization checks
-│   ├── audit.ts                    # Immutable security audit logging
+│   ├── audit.ts                    # Audit logging
 │   ├── auth.ts                     # Auth0 session resolution
 │   ├── config.ts                   # Universal quotas & constants (zero billing logic)
 │   ├── storage.ts                  # Agnostic S3 presigning & lifecycle driver

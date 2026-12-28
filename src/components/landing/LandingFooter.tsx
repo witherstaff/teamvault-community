@@ -1,14 +1,70 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { GITHUB_URL, INSTALL_URL, ISSUES_URL, LICENSE_URL, SALES_EMAIL, SUPPORT_EMAIL } from '@/lib/site'
 
-interface LandingFooterProps {
-  isCommercial?: boolean
+const COLUMNS = [
+  {
+    heading: 'Product',
+    links: [
+      { href: '/#product', label: 'Capabilities' },
+      { href: '/pricing', label: 'Pricing' },
+      { href: '/secure-document-distribution', label: 'Document distribution' },
+      { href: '/file-sharing-without-per-user-pricing', label: 'Flat-rate file sharing' },
+      { href: '/solutions/msp', label: 'For MSPs' },
+      { href: '/solutions/engineering', label: 'For engineering' },
+    ],
+  },
+  {
+    heading: 'Community Edition',
+    links: [
+      { href: '/community', label: 'Overview' },
+      { href: '/self-hosted-file-sharing', label: 'Self-hosted file sharing' },
+      { href: GITHUB_URL, label: 'GitHub repository' },
+      { href: INSTALL_URL, label: 'Installation guide' },
+      { href: LICENSE_URL, label: 'License (BSL 1.1)' },
+      { href: ISSUES_URL, label: 'Report an issue' },
+    ],
+  },
+  {
+    heading: 'Resources',
+    links: [
+      { href: '/tutorial', label: 'User guide' },
+      { href: '/verify', label: 'Verify a download' },
+      { href: '/agent', label: 'Agent API' },
+      { href: '/Downloads/teamvault-drive.msi', label: 'Drive for Windows' },
+      { href: '/Downloads/teamvault-drive-linux', label: 'Drive for Linux' },
+    ],
+  },
+  {
+    heading: 'Company',
+    links: [
+      { href: `mailto:${SALES_EMAIL}`, label: 'Contact sales' },
+      { href: `mailto:${SUPPORT_EMAIL}`, label: 'Email support' },
+      { href: '/terms', label: 'Terms' },
+      { href: '/privacy', label: 'Privacy' },
+    ],
+  },
+]
+
+function FooterLink({ href, label }: { href: string; label: string }) {
+  if (href.startsWith('/Downloads/')) {
+    return (
+      <a href={href} download>
+        {label}
+      </a>
+    )
+  }
+  return href.startsWith('/') ? (
+    <Link href={href} prefetch={false}>
+      {label}
+    </Link>
+  ) : (
+    <a href={href}>{label}</a>
+  )
 }
 
-export function LandingFooter({ isCommercial = true }: LandingFooterProps) {
-  const year = new Date().getFullYear()
-
+export function LandingFooter() {
   return (
     <footer className="tv-footer">
       <div className="tv-container">
@@ -17,80 +73,31 @@ export function LandingFooter({ isCommercial = true }: LandingFooterProps) {
             <Link href="/" className="tv-brand-link" aria-label="TeamVault home">
               <Image
                 src="/images/teamvault-shield-name.png"
-                alt="TeamVault"
+                alt=""
                 width={150}
                 height={34}
                 style={{ width: 'auto', height: 32 }}
               />
             </Link>
-            <p>
-              Secure business file management and document distribution with flat-rate, storage-based pricing and unlimited users.
-            </p>
+            <p>Business file management and distribution. Pay for storage, not people.</p>
           </div>
 
-          <div className="tv-footer-col">
-            <h3>Product</h3>
-            <ul>
-              <li><a href="#capabilities">Capabilities</a></li>
-              <li><a href="#solutions">Solutions</a></li>
-              {isCommercial ? (
-                <li><a href="#pricing">Pricing</a></li>
-              ) : (
-                <li><a href="#architecture">Architecture</a></li>
-              )}
-              <li><a href="#security">Security</a></li>
-              <li><a href="/Downloads/teamvault-drive.msi" download="teamvault-drive.msi">TeamVault Drive (Windows)</a></li>
-              <li><a href="/Downloads/teamvault-drive-linux" download="teamvault-drive-linux">TeamVault Drive (Linux)</a></li>
-            </ul>
-          </div>
-
-          <div className="tv-footer-col">
-            <h3>Resources</h3>
-            <ul>
-              <li><Link href="/tutorial">User Guide</Link></li>
-              <li><Link href="/verify">Verify Download</Link></li>
-              {isCommercial ? (
-                <>
-                  <li><Link href="/agent">Agent API</Link></li>
-                  <li>
-                    <a
-                      href="https://github.com/witherstaff/teamvault-community"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Community Edition (GitHub)
-                    </a>
+          {COLUMNS.map((col) => (
+            <div key={col.heading} className="tv-footer-col">
+              <h2>{col.heading}</h2>
+              <ul>
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    <FooterLink {...link} />
                   </li>
-                </>
-              ) : (
-                <li>
-                  <a
-                    href="https://www.teamvault.cloud"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    TeamVault Cloud (Managed SaaS)
-                  </a>
-                </li>
-              )}
-            </ul>
-          </div>
-
-          <div className="tv-footer-col">
-            <h3>Contact &amp; Account</h3>
-            <ul>
-              <li><a href="/auth/login?returnTo=/vault">Log in to Vault</a></li>
-              <li>
-                <a href="mailto:enterprise@teamvault.cloud">enterprise@teamvault.cloud</a>
-              </li>
-              <li><a href="#faq">FAQ</a></li>
-            </ul>
-          </div>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         <div className="tv-footer-bottom">
-          <span>&copy; {year} TeamVault. All rights reserved.</span>
-          <span>Flat-rate business file distribution · Unlimited users</span>
+          <span>&copy; {new Date().getFullYear()} TeamVault, Inc.</span>
         </div>
       </div>
     </footer>

@@ -4,52 +4,39 @@ A comprehensive, step-by-step guide to installing, configuring, and deploying Te
 
 - **GitHub Repository**: [https://github.com/witherstaff/teamvault-community](https://github.com/witherstaff/teamvault-community)
 - **Clone URL**: `git clone https://github.com/witherstaff/teamvault-community.git`
-- **License**: [Business Source License 1.1 (BSL 1.1)](LICENSE) — Free for internal business use & self-hosting
+- **License**: [Business Source License 1.1 (BSL 1.1)](LICENSE) (source-available, no license fee for internal use)
 
 > **License Summary**: TeamVault Community Edition is licensed under the **Business Source License 1.1 (BSL 1.1)**:
-> - ✅ **Permitted**: Free for personal use, internal business use, testing, modification, and self-hosting for your organization. Converts to **Apache 2.0** 4 years after release.
+> - ✅ **Permitted**: Personal use, internal business use, testing, modification, and self-hosting for your organization. Converts to **Apache 2.0** 4 years after release.
 > - 🚫 **Restricted**: You may not sell it, offer it as a competing cloud/SaaS hosted service, or bundle it into a commercial product without a commercial license. See [LICENSE](LICENSE) for full legal text.
 
 ---
 
-> ### 🚀 Looking for an Effortless Solution Without Backend DevOps?
-> **Skip managing 4 separate vendor accounts with [TeamVault Cloud (https://teamvault.cloud)](https://teamvault.cloud).**  
-> If you don't want to sign up for Auth0, Supabase, Cloudflare R2, and Resend, run SQL database migrations, generate S3 API credentials, and maintain ongoing server updates, **TeamVault Cloud** is our turnkey, fully managed SaaS.  
-> - **Ready in 60 seconds**: No API keys, no database migrations, and no server maintenance.
-> - **One flat monthly rate**: Storage-based pricing with **unlimited seats / team members** (no per-user fees).
-> - **14-day free trial**: Try the complete platform with zero risk.  
-> 👉 **[Start your free trial on TeamVault Cloud →](https://teamvault.cloud)**
+> **Prefer not to run it yourself?** [TeamVault Cloud](https://teamvault.cloud) is the same file vault, hosted by us. Plans are priced by storage with unlimited users, and start with a 14-day trial that needs a card.
 
 ---
 
-## Zero-Cost Stack: Generous Free Tiers
+## What Self-Hosting Costs
 
-If you choose to self-host, you can run a production-ready, fully functional instance of TeamVault Community Edition **100% free** using generous developer tiers:
+TeamVault Community Edition has no license fee for internal use. You pay the providers you choose for hosting, storage, the database and sign-in, and you spend the time to maintain it.
 
-| Service | Component | Free Tier Inclusions |
-| :--- | :--- | :--- |
-| **Auth0** | Authentication & OIDC | **25,000 Monthly Active Users (MAUs)** free forever, including social login and MFA. |
-| **Supabase** | PostgreSQL Database | **500 MB database**, up to 50,000 monthly active users, unlimited API requests. |
-| **Cloudflare R2** | Object Storage | **10 GB/month storage** with **$0 egress fees** (unlike AWS S3, Cloudflare never charges bandwidth egress on downloads). |
-| **Resend** | Transactional Email | **3,000 emails/month** (100 emails/day), ideal for member invites and bypass security codes. |
-| **Vercel** | Hosting & Edge CDN | **Hobby tier** includes free global hosting, automatic SSL, and continuous deployment from GitHub. |
+Auth0, Supabase, Cloudflare R2, Resend and Vercel each offer a free tier that can be enough for an evaluation. The free-tier figures in this guide may have changed, and some free tiers do not allow commercial use, so check each provider's current terms before you go live.
 
 ---
 
-## Self-Hosted vs. TeamVault Cloud: Which is Right for You?
+## Self-Hosted or TeamVault Cloud
 
-| Feature / Requirement | Community Edition (Self-Hosted) | TeamVault Cloud (Managed SaaS) |
+| | Community Edition | TeamVault Cloud |
 | :--- | :--- | :--- |
-| **Backend Services to Manage** | **4 separate vendors** (Auth0, Supabase, R2, Resend) | **Zero** — 100% turnkey and fully managed |
-| **Initial Setup Time** | 30–60 minutes (API keys, CORS, SQL schemas) | **Under 60 seconds** |
-| **Maintenance & Upgrades** | Manual Git pulls, database migrations & monitoring | **Automatic & zero-downtime** continuous updates |
-| **Object Storage** | Bring your own S3 / Cloudflare R2 bucket | **Included** high-speed enterprise storage |
-| **Database & Backups** | Self-managed Supabase PostgreSQL | **Automated daily backups** with disaster recovery |
-| **Team Member Pricing** | **Unlimited** (pay your own infrastructure costs) | **Unlimited** (one flat rate per storage tier, no per-seat fees) |
-| **Desktop Sync Client** | Included (`TeamVault Drive` for Mac, Windows, Linux) | Included (`TeamVault Drive` for Mac, Windows, Linux) |
-| **Verified Downloads & Geofencing** | Included | Included |
-| **Support** | Community GitHub Issues | **Priority email & live support** |
-| **License / Cost** | Free for internal business & personal use (BSL 1.1) | **14-day free trial**, then predictable flat monthly plans |
+| **Infrastructure** | Yours: Auth0, Supabase, an S3-compatible bucket, a Node.js host and, optionally, Resend | Run by TeamVault |
+| **Updates** | You pull new versions and apply any database changes | Applied by TeamVault |
+| **Backups** | You back up the database, bucket and configuration | Ask us about current arrangements |
+| **Users** | Unlimited | Unlimited |
+| **Desktop sync** | TeamVault Drive for Windows and Linux | TeamVault Drive for Windows and Linux |
+| **Verified downloads and country rules** | Included | Included |
+| **Slack integration, Agent API, self-service billing** | Not included | Included |
+| **Support** | GitHub issues, best effort | Email |
+| **Price** | No license fee for internal use; you pay for infrastructure | By storage, from $25 a month |
 
 ---
 
@@ -106,7 +93,7 @@ The application will start at `http://localhost:3000`.
 ## Service Setup & API Keys
 
 ### 1. Auth0 (Identity & Login)
-> **Free Tier**: Up to **25,000 monthly active users** at zero cost.
+> **Free Tier**: Up to **25,000 monthly active users**.
 
 1. Sign up at [https://auth0.com](https://auth0.com) and create a tenant.
 2. In the Auth0 Dashboard, navigate to **Applications > Applications > Create Application**.
@@ -383,19 +370,9 @@ npx -y tsx scripts/test-query.ts
 
 ---
 
-## Turnkey Alternative: TeamVault Cloud
+## TeamVault Cloud
 
-Managing multiple cloud backend vendors isn't for every organization. If your team needs secure file vault capabilities today without spending hours configuring cloud accounts:
-
-### Why Teams Choose TeamVault Cloud (SaaS):
-- **Zero Backend Configuration**: No Auth0 tenants to set up, no Supabase databases to migrate, and no S3 IAM policies to write.
-- **Instant Workspace Deployment**: Create an account and start uploading files in under 60 seconds.
-- **Uncapped Collaboration**: Unlike competitors that charge $15–$25 per seat, TeamVault Cloud charges one flat monthly fee per storage tier with **unlimited users and clients**.
-- **Automated Security & Maintenance**: Continuous zero-downtime updates, automated PostgreSQL database backups, and DDoS protection included out of the box.
-- **Enterprise-Grade Infrastructure**: Powered by distributed edge infrastructure and high-speed object storage.
-- **14-Day Free Trial**: Experience all capabilities with zero upfront commitment.
-
-👉 **[Get Started with TeamVault Cloud at https://teamvault.cloud →](https://teamvault.cloud)**
+If you would rather not manage these services, [TeamVault Cloud](https://teamvault.cloud) runs them for you. See the [plans and trial terms](https://www.teamvault.cloud/pricing).
 
 ---
 

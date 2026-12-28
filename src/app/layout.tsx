@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { Auth0Provider } from '@auth0/nextjs-auth0/client'
+import { isCommercialMode } from '@/lib/config'
+import { SITE_URL } from '@/lib/site'
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://www.teamvault.cloud'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -11,14 +12,14 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL(APP_URL),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'TeamVault — Business File Distribution Without Per-User Pricing',
+    default: 'TeamVault',
     template: '%s | TeamVault',
   },
-  description:
-    'Flat-rate business file management and secure document distribution. Unlimited users, role-based access control, dynamic PDF watermarking, and complete download auditing.',
-  robots: { index: true, follow: true },
+  description: 'Business file management and document distribution.',
+  // Self-hosted vaults are private and should not be indexed.
+  robots: isCommercialMode() ? { index: true, follow: true } : { index: false, follow: false },
   icons: {
     icon: '/favicon.ico',
   },

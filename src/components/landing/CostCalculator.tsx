@@ -1,14 +1,15 @@
 'use client'
 
 import React, { useState } from 'react'
+import { PUBLIC_PLANS } from './pricing-data'
 
 const USER_PRESETS = [25, 60, 150, 300]
 const SEAT_RATES = [10, 15, 20, 25]
-const PLAN_TIERS = [
-  { id: 'team', label: 'Team (1 TB)', price: 25 },
-  { id: 'pro', label: 'Pro (5 TB)', price: 99 },
-  { id: 'business', label: 'Business (8 TB)', price: 199 },
-] as const
+const PLAN_TIERS = PUBLIC_PLANS.filter((p) => p.priceMonthly !== null).map((p) => ({
+  id: p.id,
+  label: `${p.name} (${p.storage})`,
+  price: p.priceMonthly!,
+}))
 
 export function CostCalculator() {
   const [users, setUsers] = useState(60)
@@ -17,15 +18,14 @@ export function CostCalculator() {
 
   const selectedPlan = PLAN_TIERS[planIndex]
   const perUserMonthly = users * seatRate
-  const monthlySavings = Math.max(0, perUserMonthly - selectedPlan.price)
-  const annualSavings = monthlySavings * 12
+  const annualDifference = (perUserMonthly - selectedPlan.price) * 12
 
   return (
-    <div className="tv-calc-box" aria-label="Per-user versus flat-rate cost comparison calculator">
+    <div className="tv-calc-box">
       <div className="tv-calc-header">
         <div>
           <h3 className="tv-h3" style={{ marginBottom: '0.15rem' }}>
-            Estimate your monthly software cost
+            Compare per-user and flat pricing
           </h3>
           <p style={{ fontSize: '0.825rem', color: 'var(--tv-ink-muted)' }}>
             Include employees, clients, contractors, and partners who need access.
@@ -55,6 +55,7 @@ export function CostCalculator() {
                 key={n}
                 type="button"
                 className={`tv-preset-btn ${users === n ? 'active' : ''}`}
+                aria-pressed={users === n}
                 onClick={() => setUsers(n)}
               >
                 {n} users
@@ -74,6 +75,7 @@ export function CostCalculator() {
                 key={rate}
                 type="button"
                 className={`tv-preset-btn ${seatRate === rate ? 'active' : ''}`}
+                aria-pressed={seatRate === rate}
                 onClick={() => setSeatRate(rate)}
               >
                 ${rate}/user
@@ -93,9 +95,10 @@ export function CostCalculator() {
                 key={tier.id}
                 type="button"
                 className={`tv-preset-btn ${planIndex === idx ? 'active' : ''}`}
+                aria-pressed={planIndex === idx}
                 onClick={() => setPlanIndex(idx)}
               >
-                {tier.label} — ${tier.price}
+                {tier.label}, ${tier.price}
               </button>
             ))}
           </div>
@@ -118,15 +121,19 @@ export function CostCalculator() {
         </div>
       </div>
 
-      {monthlySavings > 0 && (
-        <div className="tv-calc-savings">
-          <span>Estimated annual difference</span>
-          <strong>${annualSavings.toLocaleString('en-US')}/year</strong>
-        </div>
-      )}
+      <p className="tv-calc-savings" aria-live="polite">
+        {annualDifference > 0 ? (
+          <>
+            <span>TeamVault costs less by</span>
+            <strong>${annualDifference.toLocaleString('en-US')} a year</strong>
+          </>
+        ) : (
+          <span>At these numbers, per-user pricing costs the same or less.</span>
+        )}
+      </p>
 
       <p className="tv-calc-footnote">
-        Illustrative comparison based on your selected per-user rate ({users} &times; ${seatRate} vs. TeamVault&apos;s published flat monthly rate).
+        The per-user rate is your assumption, not a quote from any vendor. Compare what each product includes as well as its price.
       </p>
     </div>
   )

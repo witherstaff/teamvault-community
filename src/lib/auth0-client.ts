@@ -42,7 +42,11 @@ export function getResolvedAuth0Options() {
 export function getAuth0(): Auth0Client {
     if (!_auth0) {
         const options = getResolvedAuth0Options()
-        _auth0 = new Auth0Client(Object.keys(options).length > 0 ? options : undefined)
+        _auth0 = new Auth0Client({
+            ...options,
+            // Signed-out visitors get 204 from /auth/profile instead of a 401 console error
+            noContentProfileResponseWhenUnauthenticated: true,
+        })
     }
     return _auth0
 }

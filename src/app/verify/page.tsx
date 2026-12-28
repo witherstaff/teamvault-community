@@ -143,10 +143,11 @@ export default function VerifyPage() {
           {/* Hash input */}
           {mode === 'hash' && (
             <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>
+              <label htmlFor="verify-hash" style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>
                 SHA-256 Hash
               </label>
               <input
+                id="verify-hash"
                 value={hashInput}
                 onChange={e => { setHashInput(e.target.value); setResult(null); setError('') }}
                 placeholder="e.g. e3b0c44298fc1c149afb..."
@@ -154,7 +155,7 @@ export default function VerifyPage() {
                   width: '100%', padding: '0.625rem 0.75rem',
                   background: 'var(--bg)', border: '1px solid var(--border)',
                   borderRadius: 8, color: 'var(--text-primary)',
-                  fontSize: '0.8125rem', fontFamily: 'monospace', outline: 'none',
+                  fontSize: '0.8125rem', fontFamily: 'monospace',
                   boxSizing: 'border-box',
                 }}
                 onKeyDown={e => e.key === 'Enter' && canVerify && verify(activeHash)}
@@ -172,6 +173,9 @@ export default function VerifyPage() {
                 onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f) }}
               />
               <div
+                role="button"
+                tabIndex={0}
+                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileRef.current?.click() } }}
                 onClick={() => fileRef.current?.click()}
                 onDragOver={e => e.preventDefault()}
                 onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files?.[0]; if (f) handleFile(f) }}
@@ -265,7 +269,7 @@ export default function VerifyPage() {
 
 function CertRow({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '11rem 1fr', gap: '0.5rem', alignItems: 'start' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 11rem), 1fr))', gap: '0.5rem', alignItems: 'start' }}>
       <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', paddingTop: '0.125rem' }}>
         {label}
       </span>

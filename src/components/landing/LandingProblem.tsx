@@ -1,49 +1,54 @@
 import React from 'react'
-import { CostCalculator } from './CostCalculator'
+import Link from 'next/link'
 
-interface LandingProblemProps {
-  isCommercial?: boolean
-}
-
-export function LandingProblem({ isCommercial = true }: LandingProblemProps) {
+export function LandingProblem() {
   return (
-    <section id="why-flat-rate" className="tv-section tv-section-subtle" aria-labelledby="problem-heading">
+    <section className="tv-section tv-section-subtle" aria-labelledby="problem-heading">
       <div className="tv-container tv-problem-grid">
         <div>
-          <span className="tv-eyebrow">The per-user licensing problem</span>
           <h2 id="problem-heading" className="tv-h2">
-            Stop paying full seat licenses for people who only download files.
+            Most of your users only download files. Why buy each one a license?
           </h2>
           <p className="tv-lead">
-            Most cloud storage platforms charge per user. That model breaks down as soon as a few administrators need to distribute files to field staff, external clients, subcontractors, or business partners.
+            Per-user pricing suits teams who edit together all day. It works poorly when five people publish documents
+            and two hundred people read them.
           </p>
-
-          <ul className="tv-problem-points">
-            <li>
-              <strong>Your headcount fluctuates; your storage bill shouldn&apos;t.</strong>
-              <span>
-                Adding seasonal contractors, client reviewers, or partner contacts to a seat-based platform multiplies your monthly spend — even when those accounts only read two PDFs a quarter.
-              </span>
-            </li>
-            <li>
-              <strong>Workarounds create security blind spots.</strong>
-              <span>
-                To avoid extra seat fees, teams fall back on shared logins, email attachments, or public links that cannot be audited or revoked cleanly.
-              </span>
-            </li>
-            <li>
-              <strong>Flat-rate storage keeps identity and cost aligned.</strong>
-              <span>
-                {isCommercial
-                  ? 'With TeamVault, every person gets their own authenticated account, folder permissions, and audit trail — while your invoice stays tied to storage capacity.'
-                  : 'With TeamVault Community, every person gets an authenticated account, folder permissions, and audit trail on your own infrastructure with zero seat fees.'}
-              </span>
-            </li>
-          </ul>
+          <p className="tv-body tv-gap-top">
+            So companies ration accounts. Contractors share a login, price lists go out as email attachments, and nobody
+            can say who has the current version. TeamVault charges for storage, so everyone can have their own account
+            and every download has a name on it.
+          </p>
         </div>
 
-        <div>
-          <CostCalculator />
+        <div className="tv-table-wrap" role="region" aria-label="Pricing example" tabIndex={0}>
+          <table className="tv-table">
+            <caption>Example: 60 people sharing up to 1 TB</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pricing model</th>
+                <th scope="col">Calculation</th>
+                <th scope="col">Monthly</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Per user</th>
+                <td>60 &times; $15</td>
+                <td>$900</td>
+              </tr>
+              <tr>
+                <th scope="row">TeamVault Team</th>
+                <td>1 TB, unlimited users</td>
+                <td>
+                  <strong>$25</strong>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="tv-table-note">
+            $15 is an assumed rate, not a quote from any vendor.{' '}
+            <Link href="/pricing#calculator">Try your own numbers</Link>
+          </p>
         </div>
       </div>
     </section>

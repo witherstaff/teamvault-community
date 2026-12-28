@@ -82,7 +82,7 @@ teamvault-community/
 │   │   ├── supabase.ts           # Dual-key Supabase database client
 │   │   ├── auth.ts               # Auth0 user session hydration & RBAC helpers
 │   │   ├── watermark.ts          # Forensic PDF watermarking & verification tokens
-│   │   └── audit.ts              # Immutable audit logging engine
+│   │   └── audit.ts              # Audit logging
 │   └── db/                       # Database schema and migrations
 │       ├── schema.community.sql  # Canonical Community Edition schema (13 tables)
 │       └── migrations/           # Incremental schema evolution scripts

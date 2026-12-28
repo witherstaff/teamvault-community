@@ -13,7 +13,7 @@ Before deploying, ensure you have provisioned:
 | **Runtime** | Node.js 20.9+ | **Node.js 22 LTS** |
 | **Package Manager** | npm 9+ | npm 10+ |
 | **Memory / CPU** | 1 vCPU, 1 GB RAM | 2 vCPU, 2-4 GB RAM |
-| **Database** | PostgreSQL 15+ or Supabase | Supabase (Managed Postgres) |
+| **Database** | A Supabase project | Supabase, hosted or self-hosted |
 | **Object Storage** | S3-compatible API | **Cloudflare R2** (Zero egress fees) |
 | **Identity Provider** | Auth0 Universal Login | Auth0 (Regular Web App) |
 | **Domain & SSL** | Custom domain with TLS/HTTPS | Automated Let's Encrypt / Cloudflare SSL |
@@ -85,9 +85,9 @@ EMAIL_FROM_SECURITY=TeamVault Security <security@yourdomain.com>
 ## 3. Database Initialization & Storage CORS
 
 ### 3.1 Execute Database Schema
-Run the canonical schema in your database SQL console (Supabase SQL Editor or `psql`):
-- Source file: [src/db/schema.community.sql](file:///c:/Users/kpitc/OneDrive/Documents/teamvault-community/source/src/db/schema.community.sql)
-- This creates the 13 core relational tables (`users`, `workspaces`, `memberships`, `groups`, `folders`, `files`, `file_versions`, `audit_logs`, etc.).
+Run the schema in the Supabase SQL Editor, or with `psql` against your Supabase database:
+- Source file: [src/db/schema.community.sql](../src/db/schema.community.sql)
+- This creates the 13 tables the application uses.
 
 ### 3.2 Configure S3 Bucket CORS
 Because browsers upload directly to S3 via presigned URLs, your bucket must allow CORS requests from your application domain:
@@ -339,6 +339,6 @@ pg_dump "$DATABASE_URL" -Fc > /backups/teamvault-$(date +\%F).dump
 ### Maintenance Cron
 To trigger scheduled cleanup of expired recycle bin items:
 ```bash
-curl -X POST https://vault.yourdomain.com/api/cron/cleanup \
+curl https://vault.yourdomain.com/api/internal/recycle-bin/cleanup \
   -H "Authorization: Bearer $INTERNAL_CRON_SECRET"
 ```

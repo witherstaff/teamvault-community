@@ -3,63 +3,106 @@ export interface FaqItem {
   answer: string
 }
 
-export const COMMERCIAL_FAQ_ITEMS: FaqItem[] = [
+export const HOME_FAQ: FaqItem[] = [
   {
-    question: 'Does "unlimited users" include external clients, contractors, and partners?',
+    question: 'Do external clients and contractors count as users?',
     answer:
-      'Yes. You can invite employees, clients, subcontractors, and business partners into your workspace without paying per-seat fees. Each person signs in with their own account, inherits only the folder permissions you grant, and appears in the audit log.',
+      'They can all have accounts, and none of them changes your price. Plans differ by storage, verified download allowance and recycle bin retention.',
   },
   {
-    question: 'How does the 14-day free trial work?',
+    question: 'Do recipients need an account to open a verified download?',
     answer:
-      'Team ($25/mo), Pro ($99/mo), and Business ($199/mo) plans start with a 14-day free trial via Stripe Checkout. You will not be charged during the 14-day period, and you can cancel anytime from your workspace billing portal before the trial ends.',
+      'Yes. They sign in so that the download is tied to an email address. They do not need to be a member of your workspace.',
   },
   {
-    question: 'What happens if our storage needs grow?',
+    question: 'Can someone remove the PDF watermark?',
     answer:
-      'Workspace administrators can upgrade or manage their subscription directly from the Billing Portal inside the vault. If you need more than 8 TB, contact enterprise@teamvault.cloud for a custom storage tier.',
+      'The watermark is a cover page added in front of the original pages, so someone with a PDF editor could delete it. The file would then fail the checksum check, and your log still shows who downloaded it. It is there for traceability. It does not prevent copying.',
   },
   {
-    question: 'How do Verified Downloads and PDF watermarking work?',
+    question: 'Which files can be sent as verified downloads?',
     answer:
-      'Files placed in the Verified Downloads folder (PDF format) can be distributed with rules for expiry duration, maximum downloads, allowed recipient emails, and allowed IP addresses. Recipients authenticate before downloading. When watermarking is enabled, TeamVault prepends a cover page stamped with the downloader’s email, IP, UTC timestamp, session ID, and SHA-256 fingerprint, which can be checked on the public /verify page.',
+      'PDFs. Other file types can be stored, shared with workspace members and synced, up to 2 GB per file by default.',
   },
   {
-    question: 'Which operating systems does TeamVault Drive support?',
+    question: 'Is Community Edition open source?',
     answer:
-      'TeamVault Drive is available today for Windows (.msi installer) and Linux (native executable). Both clients authenticate with PKCE OAuth and enforce your workspace’s folder permissions and audit logging. Web access works in any modern desktop or mobile browser.',
+      'It is source-available under the Business Source License 1.1. You can read, modify and run it for your own organization, but you cannot sell it or offer it as a hosted service without a commercial license. Each release converts to the Apache 2.0 license four years after it comes out.',
   },
   {
-    question: 'Can we restrict who is allowed to upload or delete files?',
+    question: 'Can we move between Cloud and Community Edition?',
     answer:
-      'Yes. TeamVault separates Admin and Member roles and provides a per-user upload toggle. You can grant external partners or staff read-only access to specific folders while keeping upload and administrative controls restricted to designated managers.',
-  },
-  {
-    question: 'Can we self-host TeamVault on our own storage infrastructure?',
-    answer:
-      'Yes. TeamVault Community Edition is source-available on GitHub and runs on your own S3-compatible object storage (such as Cloudflare R2, AWS S3, Wasabi, Backblaze B2, or MinIO). TeamVault Cloud provides the hosted, managed commercial service with Stripe billing and Slack integration.',
+      'There is no migration tool today. Moving means downloading your files, uploading them to the other edition, and setting up users, groups and permissions again.',
   },
 ]
 
-export const COMMUNITY_FAQ_ITEMS: FaqItem[] = [
+export const PRICING_FAQ: FaqItem[] = [
   {
-    question: 'What storage backends work with TeamVault Community Edition?',
+    question: 'How does the free trial work?',
     answer:
-      'TeamVault Community works with any S3-compatible object storage provider, including Cloudflare R2, AWS S3, Wasabi, Backblaze B2, DigitalOcean Spaces, and self-hosted MinIO.',
+      'Create an account, choose Team, Pro or Business, and enter a card at checkout. The first charge is made after 14 days. If you cancel before then, you are not charged.',
   },
   {
-    question: 'Are there any user limits in Community Edition?',
+    question: 'How do I cancel or change plans?',
     answer:
-      'No. You can invite unlimited employees, clients, contractors, and partners to your self-hosted workspace with full folder-level access control and audit logging.',
+      'A workspace administrator can open the billing portal from Admin, then Settings, then Manage Subscription.',
   },
   {
-    question: 'Which desktop platforms are supported by TeamVault Drive?',
+    question: 'What happens to our files if we cancel?',
     answer:
-      'TeamVault Drive installers are provided for Windows (.msi) and Linux (native binary), using PKCE OAuth authentication against your workspace.',
+      'The workspace stops accepting uploads when the subscription ends. Download anything you want to keep before that date.',
   },
   {
-    question: 'What is the difference between Community Edition and TeamVault Cloud?',
+    question: 'What is a verified download?',
     answer:
-      'Community Edition is self-hosted on your own infrastructure. TeamVault Cloud is the managed commercial SaaS service at teamvault.cloud, which handles hosting, updates, Stripe billing, Slack integration, and the Agent API.',
+      'A PDF sent through the Verified Downloads folder, where you can set allowed recipients, expiry, a download limit and a watermark. Ordinary downloads by workspace members are not counted.',
+  },
+  {
+    question: 'What if we need more than 8 TB?',
+    answer: 'Email enterprise@teamvault.cloud with the storage you need and we will quote for it.',
+  },
+  {
+    question: 'Is self-hosting cheaper?',
+    answer:
+      'It depends on what you already run. Community Edition has no license fee for internal use, but you pay for hosting, storage, a database and an identity provider, and someone has to handle updates and backups.',
   },
 ]
+
+export const COMMUNITY_FAQ: FaqItem[] = [
+  {
+    question: 'Is anything held back from Community Edition?',
+    answer:
+      'The file vault is the same code that runs on TeamVault Cloud. Three things are Cloud only: Slack integration, the Agent API and Stripe billing.',
+  },
+  {
+    question: 'Can we use it commercially?',
+    answer:
+      'You can use it inside your business. You need a commercial license to sell it, host it for third parties, or build it into a product. If you are unsure which side of the line you are on, email licensing@teamvault.cloud.',
+  },
+  {
+    question: 'Can it run fully offline?',
+    answer:
+      'Not as shipped. Sign-in depends on Auth0, which is an external service. Files can stay on your own hardware by using MinIO or Ceph as the storage backend.',
+  },
+  {
+    question: 'Does it work with a plain PostgreSQL server?',
+    answer:
+      'Not on its own. The application talks to the database through the Supabase API, so you need a Supabase project, either hosted or self-hosted.',
+  },
+  {
+    question: 'Can we move to TeamVault Cloud later?',
+    answer:
+      'Yes, by hand. There is no migration tool, so you would upload your files to a Cloud workspace and set up users and permissions again.',
+  },
+]
+
+export function faqSchema(items: FaqItem[]) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  }
+}

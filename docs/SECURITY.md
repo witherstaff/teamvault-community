@@ -10,9 +10,9 @@ TeamVault is designed with defense-in-depth principles for self-hosted and priva
 
 1. **Zero-Trust Multi-Tenancy**: Tenant isolation is strictly enforced at both the relational database layer and the object storage hierarchy.
 2. **Least Privilege**: Users possess only the permissions required for their specific role and assigned folder groups.
-3. **Short-Lived Ephemeral Transfers**: Cloud storage buckets remain strictly private. File uploads and downloads leverage short-lived (15-minute max) cryptographically signed URLs.
+3. **Short-Lived Ephemeral Transfers**: Cloud storage buckets remain strictly private. Downloads use signed URLs that last 120 seconds, and uploads use signed URLs that last 15 minutes.
 4. **Credential Isolation**: Master secrets, database admin keys, and S3 credentials exist strictly in backend server environments and are never shipped in client bundles.
-5. **Tamper-Evident Forensics**: Critical administrative, authentication, and file events produce immutable audit records. Confidential file downloads can be forensically stamped with dynamic, traceable watermarks.
+5. **Traceability**: Administrative, authentication, and file events are written to an audit log. The application has no function to edit log entries, but anyone with write access to the database could change them. Verified PDF downloads can carry a cover page naming the recipient.
 
 ---
 
@@ -36,7 +36,7 @@ TeamVault offloads primary identity authentication to **Auth0**, an enterprise-g
 TeamVault enforces strict workspace boundaries:
 - Every folder, file, version, group, and audit event belongs to a `workspace_id`.
 - Database queries across all API routes require an authenticated user with an active row in the `memberships` table matching the targeted `workspace_id`.
-- S3 object keys are namespaced by workspace UUID: `workspaces/{workspace_id}/files/{file_id}/{version_id}`.
+- S3 object keys are namespaced by workspace UUID: `w/{workspace_id}/o/{object_id}/{random}/{filename}`.
 
 ### Role-Based Access Control (RBAC) & Folder ACLs
 - **Workspace Roles**:
@@ -44,10 +44,8 @@ TeamVault enforces strict workspace boundaries:
   - `user`: Standard member access governed by permission groups and individual upload permissions.
 - **Granular Capabilities**:
   - `can_upload`: Per-user boolean flag allowing or prohibiting file upload operations, independent of folder read access.
-- **Folder ACLs**: Folders inherit or explicitly define group access levels:
-  - `read`: Can view folder contents and download files.
-  - `write`: Can create subfolders, upload files, and upload new versions.
-  - `admin`: Can modify folder permissions, rename, and delete folders.
+- **Folder access**: A folder can be limited to named users and groups. The rules control who can view and download, and apply to every subfolder. A rule on a subfolder can add people but cannot remove access granted on a folder above it. A folder with no rules on itself or above it is open to all workspace members. Workspace admins can open every folder.
+- **Country rules**: Enforced when the web vault is opened. They are not applied to file APIs or desktop sync.
 - **Master Admin Protection**:
   - System-wide administration routes (`/master-admin`) are restricted to email addresses specified in the `MASTER_ADMIN_EMAILS` environment variable.
   - Email checks are verified against authenticated Auth0 session claims using case-insensitive canonical matching.
@@ -60,7 +58,7 @@ TeamVault enforces strict workspace boundaries:
 - **Private Buckets**: S3 and Cloudflare R2 buckets are configured with **no public access**. Public read/list permissions are completely disabled.
 - **Presigned URLs**:
   - File uploads use S3 `PutObjectCommand` presigned URLs valid for 15 minutes.
-  - Standard file downloads use S3 `GetObjectCommand` presigned URLs valid for 15 minutes.
+  - File downloads use S3 `GetObjectCommand` presigned URLs valid for 120 seconds.
   - The browser interacts directly with object storage, meaning application servers do not act as bottlenecks or hold unnecessary file buffers for standard operations.
 - **CORS Hardening**:
   - Object storage CORS rules should be restricted to the exact domain hosting TeamVault.
@@ -96,25 +94,21 @@ TeamVault adheres to Supabase's modern 2026 API key standard while supporting le
 
 ---
 
-## 6. Forensic Watermarking & Leak Prevention
+## 6. PDF Watermarking
 
-For sensitive documents where data leakage or unauthorized sharing is a risk, TeamVault provides real-time forensic watermarking:
+PDFs in a Verified Downloads folder can be sent with a watermark. For each download, TeamVault:
 
-```mermaid
-flowchart TD
-    Req[User Requests Watermarked Download] --> Auth[Verify Session & File Permissions]
-    Auth --> Stream[Stream Original PDF from S3]
-    Stream --> Engine[pdf-lib Forensic Engine]
-    Engine --> Token[Generate Cryptographic Verification ID]
-    Engine --> Stamp[Stamp Recipient Email, Timestamp, IP, Verification ID]
-    Stamp --> Log[Insert into verified_downloads Table]
-    Log --> Audit[Append to Immutable audit_logs]
-    Audit --> Client[Stream Watermarked PDF to User]
-```
+1. Checks the signed-in user's email address, IP address, the expiry time and the download limit against the link's rules. Refused attempts are logged.
+2. Adds a cover page with the workspace, file name, recipient email, time, IP address, a session ID and the SHA-256 checksum of the original file. The original file in storage is not changed.
+3. Records the download, including the checksum of the watermarked copy.
 
-### Verification & Tamper Detection
-- Each watermarked download embeds a unique verification token formatted visibly on document headers/footers and metadata.
-- If a document is leaked (physically printed, screenshotted, or shared), administrators can input the document ID into `/verify` to view the original recipient's identity, IP address, and timestamp.
+### Checking a File
+- Anyone can compare a PDF with the recorded checksums at `/verify`. The file is hashed in the browser and is not uploaded. The page shows whether the file matches, the session ID and the download date. It does not show who downloaded it.
+- Workspace admins can see the recipient, IP address and time in the Verified Log.
+
+### Limits
+- The watermark is a separate cover page. It can be deleted with a PDF editor, after which the file no longer matches its recorded checksum.
+- Watermarking does not prevent screenshots, printing or onward sharing.
 
 ---
 
@@ -130,7 +124,7 @@ The `/install-check` route is designed to verify configuration health during ini
   When set to `true`, the `/install-check` page returns a `404 Not Found`.
 
 ### Input Validation & SQL Injection Prevention
-- All user input submitted to API routes is sanitized and validated using **Zod** schemas.
+- API routes validate their input, mostly with **Zod** schemas.
 - Database access uses parameterized queries and typed Supabase client operations, preventing SQL injection vulnerabilities.
 
 ### Content Security Policy (CSP) & HTTP Headers
