@@ -1,5 +1,9 @@
 /* ── Design Tokens ─────────────────────────────────────────────── */
 :root {
+  /* Typography */
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
   /* Backgrounds */
   --bg: #F8FAFC;
   --bg-subtle: #F1F5F9;
